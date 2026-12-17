@@ -8,7 +8,8 @@ How it decides things:
   * Year: a folder or file name with a year in it (e.g. raw-photos/2016/...), otherwise the
     date the photo was taken (from the camera's EXIF data), otherwise a date in the file
     name such as IMG_20190512_... . Photos with no year at all are skipped and listed.
-  * Cats: "kali" or "mitura" anywhere in the folder or file name. No name means "both".
+  * Cats: "kali" or "mitura" (also "mițura" or "mitzura") anywhere in the folder or file name. No name means "both".
+  * Duplicates: a photo that is already in the app is skipped, even under another name.
   * Captions: memories.json keeps any captions you already wrote; new photos get empty
     captions ("caption_ro" / "caption_en") for you to fill in.
 
@@ -22,9 +23,11 @@ For iPhone .heic photos also:  python -m pip install pillow-heif
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 
 try:
@@ -81,7 +84,9 @@ def year_of(path: Path, rel: Path, image: Image.Image) -> int | None:
 
 
 def cats_of(rel: Path) -> list[str]:
-    text = str(rel).lower()
+    # Drop the accents, so that Mițura, Mitzura and mitura all count.
+    text = unicodedata.normalize("NFKD", str(rel).lower())
+    text = "".join(ch for ch in text if not unicodedata.combining(ch)).replace("mitzura", "mitura")
     return [c for c in CATS if c in text]
 
 
@@ -98,16 +103,21 @@ def main() -> None:
     existing: list[dict] = json.loads(INDEX.read_text(encoding="utf-8")) if INDEX.exists() else []
     by_source = {e.get("source"): e for e in existing if e.get("source")}
     used_names = {e["file"] for e in existing}
+    hashes = {e["hash"]: e["source"] for e in existing if e.get("hash") and (OUT_DIR / e["file"]).exists()}
 
     files = sorted(p for p in source.rglob("*") if p.is_file() and p.suffix.lower() in EXTENSIONS)
     skipped_heic = [p for p in source.rglob("*") if p.suffix.lower() in {".heic", ".heif"}] if not HEIC else []
-    added, kept, no_year, failed = 0, 0, [], []
+    added, kept, no_year, failed, duplicates = 0, 0, [], [], []
 
     for path in files:
         rel = path.relative_to(source)
         key = rel.as_posix()
         if key in by_source and (OUT_DIR / by_source[key]["file"]).exists():
             kept += 1
+            continue
+        digest = hashlib.md5(path.read_bytes()).hexdigest()
+        if digest in hashes:
+            duplicates.append(f"{key} (same as {hashes[digest]})")
             continue
         try:
             with Image.open(path) as im:
@@ -142,7 +152,9 @@ def main() -> None:
             "caption_ro": entry.get("caption_ro", ""),
             "caption_en": entry.get("caption_en", ""),
             "source": key,
+            "hash": digest,
         })
+        hashes[digest] = key
         by_source[key] = entry
         if entry not in existing:
             existing.append(entry)
@@ -156,6 +168,10 @@ def main() -> None:
 
     size_mb = sum(p.stat().st_size for p in OUT_DIR.rglob("*.jpg")) / 1_000_000
     print(f"Added {added} photo(s), {kept} already done. {len(entries)} in the app, {size_mb:.1f} MB.")
+    if duplicates:
+        print("\nSkipped, already in the app:")
+        for f in duplicates:
+            print("  ", f)
     if no_year:
         print("\nNo year found for these. Put them in a folder named after the year (e.g. raw-photos/2017/):")
         for f in no_year:

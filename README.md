@@ -1,6 +1,6 @@
 # Kalico 🐾
 
-A cozy Android app for Kali and Mitura. Two parts:
+A cozy Android app for Kali and Mițura. Two parts:
 
 - **Home:** both cats live in a little room. You can pet them, feed them (drag the bowl), clean them (rub with the sponge), play with yarn, and turn the lamp off for bedtime. Needs drop slowly over time, but never below 20%. Nothing bad ever happens; an ignored cat just looks hungry or sleepy.
 - **Memories:** photos of the cats, year by year, with captions in Romanian and English.
@@ -66,11 +66,14 @@ with a different one, and uninstalling first loses their progress.
    Running the script again keeps your captions.
 4. Rebuild. A random photo also hangs in the frame on the Home wall; tap it to see it big.
 
-## Make the cats look like Kali and Mitura
+The photos themselves are not in git, because the GitHub repo is public. Only their list and captions
+(`memories.json`) are. On another computer, put the same files in `raw-photos/` and run the script again.
+
+## Make the cats look like Kali and Mițura
 
 The colors are in `app/src/main/java/com/kalico/app/cats/CatProfile.kt`:
 fur, belly, eyes, nose, tabby stripes, calico patches, paws and muzzle.
-Kali is a calico and Mitura a brown tabby.
+Kali is a calico and Mițura a brown tabby.
 
 ## Where things are
 
@@ -88,5 +91,5 @@ Kali is a calico and Mitura a brown tabby.
 - Cats walking across the phone's home screen (an Android overlay; the person has to allow "display over other apps").
 - A home-screen widget showing the cats.
 - Spending hearts on little things: a bow, a hat, a new cat bed.
-- A gentle daily reminder ("Mitura misses you 🐾").
+- A gentle daily reminder ("Mițura misses you 🐾").
 - Purring and meowing sounds.

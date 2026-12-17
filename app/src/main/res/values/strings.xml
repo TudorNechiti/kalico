@@ -28,7 +28,7 @@
     <string name="memories_title">Through the years</string>
     <string name="filter_both">Both</string>
     <string name="memories_empty_title">The photos are on their way!</string>
-    <string name="memories_empty_body">Soon you will find Kali and Mitura\'s memories here, year by year.</string>
+    <string name="memories_empty_body">Soon you will find Kali and Mițura\'s memories here, year by year.</string>
     <string name="close">Close</string>
 
     <!-- Settings -->
@@ -37,5 +37,5 @@
     <string name="lang_system">Same as the phone</string>
     <string name="lang_ro" translatable="false">Română</string>
     <string name="lang_en" translatable="false">English</string>
-    <string name="settings_about">Made with love for Kali and Mitura</string>
+    <string name="settings_about">Made with love for Kali and Mițura</string>
 </resources>

@@ -37,7 +37,7 @@ and sand `#E8D9B5`, day sky `#9CCDE8` to `#DCEFF7`, night sky `#18224A` to `#3A4
 **Icon fills:** red `#D9574A`, yellow `#F2C45A`, bubble `#DCEFF7`, skin `#F6D9B0`, kibble `#A87745`.
 
 **Cats (from the two pictures in `pics/`; the mockup still shows the old placeholder coats):** Kali is a calico, white `#FBF3E4`
-with patches in ginger `#DD8434` and dark `#43323A`. Mitura is a brown tabby, fur `#A37F60`, belly `#CBA983`, muzzle `#F4E7D5`,
+with patches in ginger `#DD8434` and dark `#43323A`. Mițura is a brown tabby, fur `#A37F60`, belly `#CBA983`, muzzle `#F4E7D5`,
 paws `#B8956F`, stripes `#4F3A31`. Both have green eyes `#8FAE48`. The colours are in `CatProfile.kt`.
 
 ## Type
@@ -134,7 +134,7 @@ centred, at most 2 lines. No caption: the same 7 dp border at the bottom. Tilt b
 (44 x 14 dp; yellow, red or green `#8FB58F`), both picked from the photo's index so they never change while
 scrolling. Two per row, oldest year first. A year heading is Fraunces 26 sp followed by a dashed line.
 
-**Empty Memories.** An empty print with a dashed outline and a paw, Mitura asleep on a rug, then the two existing texts.
+**Empty Memories.** An empty print with a dashed outline and a paw, Mițura asleep on a rug, then the two existing texts.
 
 **Settings.** Three separate raised rows, 64 dp high, with a 26 dp round marker. The chosen row is `selected`. Below: both cats on a rug,
 a heart, and the dedication in a dashed box.
@@ -176,5 +176,5 @@ Each step leaves the app working. Paths are under `app/src/main/java/com/kalico/
 6. **Home.** `home/HomeScreen.kt`: needs card, badge, tool buttons, bubbles, particles, held items, and the night drawing order.
 7. **Memories.** `memories/MemoriesScreen.kt`: filters, years, prints, empty page, viewer.
 8. **Settings.** `settings/SettingsScreen.kt` and `settings_about` in `res/values` and `res/values-ro`.
-9. **App icon.** `res/drawable/ic_launcher_foreground.xml`: both cats' outlined heads (Kali in front, Mitura behind) on `#C9DDD0`.
+9. **App icon.** `res/drawable/ic_launcher_foreground.xml`: both cats' outlined heads (Kali in front, Mițura behind) on `#C9DDD0`.
 10. **Check.** Screenshots of all five screens next to the mockup, then 360 x 640 dp, 1.5x text, English, TalkBack labels, and no emoji left in the interface.

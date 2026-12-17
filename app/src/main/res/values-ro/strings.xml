@@ -23,11 +23,11 @@
     <string name="memories_title">De-a lungul anilor</string>
     <string name="filter_both">Amândouă</string>
     <string name="memories_empty_title">Pozele sunt pe drum!</string>
-    <string name="memories_empty_body">În curând vei găsi aici amintirile cu Kali și Mitura, an de an.</string>
+    <string name="memories_empty_body">În curând vei găsi aici amintirile cu Kali și Mițura, an de an.</string>
     <string name="close">Închide</string>
 
     <string name="settings_title">Setări</string>
     <string name="settings_language">Limba</string>
     <string name="lang_system">Ca a telefonului</string>
-    <string name="settings_about">Făcută cu drag pentru Kali și Mitura</string>
+    <string name="settings_about">Făcută cu drag pentru Kali și Mițura</string>
 </resources>

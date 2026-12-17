@@ -1,5 +1,5 @@
 PROJECT: Kalico
-Kalico is a small private Android app, made as a gift for my family, about our two real cats, Kali and Mitura.
+Kalico is a small private Android app, made as a gift for my family, about our two real cats, Kali and Mițura.
 Mom and Grandma will use it most. They speak Romanian.
 
 The app has three screens:
@@ -13,7 +13,7 @@ Mostly generate images for the app: backgrounds, illustrations, icon ideas and l
 THE CATS
 - If I attach photos, they decide how the cats look: coat pattern, eye colour, markings, body shape. Keep those the same in every image.
 - Kali is a calico: white chest, belly, legs and muzzle, ginger and black patches on the head, back and tail, a white stripe down the middle of the face, ginger freckles by the nose, green eyes, pink nose.
-- Mitura is the darker one: a brown tabby with dark stripes everywhere, a ringed tail, white muzzle, pale rings around the eyes, lighter chest, green eyes, pink nose.
+- Mițura is the darker one: a brown tabby with dark stripes everywhere, a ringed tail, white muzzle, pale rings around the eyes, lighter chest, green eyes, pink nose.
 - Two separate cats, never blended. Friendly and calm, natural cat proportions with a slightly bigger head. No clothes or human poses unless I ask.
 
 STYLE: "the geranium room"

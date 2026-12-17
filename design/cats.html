@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalico · Kali și Mițura</title>
+<style>
+body{margin:0;background:#EAE4D6;color:#2A2438;font:16px/1.4 Verdana,"Segoe UI",sans-serif}
+h1{font:700 30px Georgia,serif;margin:0;padding:24px 24px 0}
+h2{font:700 20px Georgia,serif;margin:0;padding:28px 24px 10px}
+.row{display:flex;flex-wrap:wrap;gap:14px;padding:0 24px}
+figure{margin:0}
+figcaption{font-size:13px;padding:4px 2px 0;color:#5C5468}
+.big{width:400px;height:400px;display:block;border:2px solid #2A2438;border-radius:18px}
+.pose{width:236px;height:236px;display:block;border:2px solid #2A2438;border-radius:14px;background:#F6F2E9}
+.room{width:336px;height:404px;display:block;border:2px solid #2A2438;border-radius:24px}
+symbol,svg{overflow:visible}
+.big,.pose,.room{overflow:hidden}
+.box{fill:none;stroke:#D9D0BC;stroke-width:.5;stroke-dasharray:2 2}
+
+/* ---- coats. Night = every coat colour mixed 35 % towards #10183A, contour in moonlight ---- */
+.kali{--w:#FBF3E4;--ws:#E6D8C1;--g:#BC7F48;--d:#47352E;--s:#47352E;--t:#7A5B45;--sm:#E3A769;--ear:#EFB3A4;--nose:#E58A84;--wk:#2A2438;--ink:#2A2438;--in:#2A2438}
+.mitura{--f:#927A63;--fd:#6E5A4B;--r:#B97B48;--lg:#A29585;--lgd:#857A6C;--fl:#E6D9C3;--m:#F7F0E3;--s:#3D2F2B;--ear:#E3B4AE;--nose:#C9705F;--wk:#FFFDF8;--ink:#2A2438;--in:#2A2438}
+.night .kali,.kali.night{--w:#A9A6A9;--ws:#9B9592;--g:#805B43;--d:#342B32;--s:#342B32;--t:#554441;--sm:#997559;--ear:#A17D7F;--nose:#9B626A;--ink:#AEB8E6}
+.night .mitura,.mitura.night{--f:#655855;--fd:#4D4345;--r:#7E5843;--lg:#6F696B;--lgd:#5C585B;--fl:#9B9593;--m:#A6A4A8;--s:#2D2730;--ear:#997D85;--nose:#885152;--wk:#B9B8C6;--ink:#AEB8E6}
+
+.c{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}      /* outer contour */
+.cf{stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}             /* contour on a filled part */
+.n{fill:none;stroke:var(--in);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}     /* inner line, stays ink at night */
+.w{fill:var(--w)}.ws{fill:var(--ws)}.g{fill:var(--g)}.d{fill:var(--d)}.sm{fill:var(--sm)}
+.f{fill:var(--f)}.fl{fill:var(--fl)}.fd{fill:var(--fd)}.m{fill:var(--m)}.r{fill:var(--r)}.lg{fill:var(--lg)}.lgd{fill:var(--lgd)}
+.ear{fill:var(--ear)}.nose{fill:var(--nose);stroke:var(--in);stroke-width:.8;stroke-linejoin:round}
+.s{fill:none;stroke:var(--s);stroke-width:1.9;stroke-linecap:round}                              /* tabby stripes */
+.s2{fill:none;stroke:var(--s);stroke-width:1.3;stroke-linecap:round}
+.tf{fill:none;stroke:#FFFDF8;stroke-width:.9;stroke-linecap:round;opacity:.85}                   /* ear tufts */
+.wk{fill:none;stroke:var(--wk);stroke-width:.6;stroke-linecap:round;opacity:.8}                  /* whiskers */
+.to{fill:none;stroke:var(--ink);stroke-width:9.4;stroke-linecap:round}                           /* tail: contour stroke */
+.ti{fill:none;stroke-width:5.6;stroke-linecap:round}                                             /* tail: coat stroke on top */
+.lo{fill:none;stroke:var(--ink);stroke-linecap:round}                                            /* walking leg: contour stroke */
+.li{fill:none;stroke-linecap:round}                                                              /* walking leg: coat stroke on top */
+.st{stroke:var(--t)}.ss{stroke:var(--s)}.sf{stroke:var(--f)}.sfd{stroke:var(--fd)}.sw{stroke:var(--w)}.sws{stroke:var(--ws)}.slg{stroke:var(--lg)}.slgd{stroke:var(--lgd)}
+.lid{fill:none;stroke:var(--in);stroke-width:1.5;stroke-linecap:round}
+.shut{fill:none;stroke:var(--in);stroke-width:1.5;stroke-linecap:round}
+</style>
+</head>
+<body>
+
+<!--
+  KALI and MIȚURA (ids: mitura-*), drawn from the family's photos.
+  Kali: young, short, round. Mostly white; brown tabby cap split by a white blaze; dark + brown patches on the back; dark ringed tail.
+  Mițura: old, long, slim, upright. Grey-brown tabby, rusty chest/neck/sides, dark chest bands, grey legs, pale eye rings, white muzzle.
+
+  Every pose lives in a 100 x 100 box, ground at y = 96, cat faces LEFT (tail on the right); mirror the whole pose for the other direction.
+  SIT, HAPPY and WALK stay inside the box except whiskers and tail.
+
+  Colours: see .kali / .mitura above (night values are the same colours mixed 35 % towards #10183A).
+  Lines: outer contour 2 (ink by day, moonlight #AEB8E6 at night); inner lines 1.1; whiskers, stripes and closed eyes keep their own colour at night.
+  Tail = one path stroked twice (9.4 contour, 5.6 coat); rings and tip are segments of the same path
+  (pathLength 100 + dash offset here, PathMeasure.getSegment in Compose).
+
+  PIVOTS (pose box units)
+                       tail      head (neck)  body breathing (scale Y)
+  kali-sit / happy     76,90     44,55        53,95
+  kali-walk            75,63     30,60        -
+  kali-eat             82,90     38,74        58,95
+  kali-sleep           84,85     -            58,96
+  mitura-sit / happy   77,88     42,43        53,95      (tail lies round the feet: only +-4 deg)
+  mitura-walk          85,57     30,56        -
+  mitura-eat           90,89     36,72        60,95
+  mitura-sleep         93,88     -            60,96
+
+  WALK LEGS are jointed strokes, like the tail: contour stroke (coat width + 3.4) first, coat stroke on top, a flat paw ellipse at the end.
+  Front leg = shoulder > elbow > wrist. Hind leg = hip > knee > hock > ankle. Each limb is drawn in its two extremes:
+  the NEAR leg shows one, the FAR leg the other (far legs are the shaded pair, hips 2 units to the side).
+                    shoulder/hip   joint(s)                 wrist/ankle   paw centre
+  kali  front fwd   35,78          31.5,86                  28,92.5       26.3,93.7
+  kali  front back  37,78          40.5,86.5                42.5,92.5     41,93.7
+  kali  hind back   65,73          63,82 > 71,87            70.5,92.5     69,93.7
+  kali  hind fwd    63,73          57,81 > 61.5,87          58.5,92.5     57,93.7
+  mitura front fwd  35,66          32,80                    28,92.5       26.3,93.7
+  mitura front back 37,66          41.5,80                  43.5,92.5     42,93.7
+  mitura hind back  77,63          73.5,75.5 > 83,84        82,92.5       80.5,93.7
+  mitura hind fwd   75,63          67,74 > 72.5,83.5        68.5,92.5     67,93.7
+  Animate by blending each limb's points between "fwd" and "back" with the step phase (near-front with far-hind, far-front with near-hind);
+  lift wrist/ankle and paw about 2 units on the way forward. Paws stay flat. Draw order: far legs, tail, near-leg contours, body, near-leg coats, head.
+
+  Head art is drawn around 0,0 (centre of the skull) and placed with the transform on each "*-head" group.
+  Ears: kali +-15,-8   mitura +-17,-7 (head units), a few degrees is enough.
+  Blink: scale "*-eyes-open" in Y about y = -1 (head units) down to 0.1, or swap in "*-eyes-closed" for 120 ms.
+  Eyes: open = SIT, WALK.  happy = HAPPY, EAT.  closed = SLEEP and always at night.
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <radialGradient id="iris-k" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#E2E07E"/><stop offset=".55" stop-color="#B9C155"/><stop offset="1" stop-color="#7C8C38"/></radialGradient>
+  <radialGradient id="iris-m" cx=".5" cy=".45" r=".62"><stop offset="0" stop-color="#C3CC9C"/><stop offset=".55" stop-color="#93A474"/><stop offset="1" stop-color="#5E704C"/></radialGradient>
+
+  <!-- ================= KALI: head (round, full cheeks, wide eyes) ================= -->
+  <path id="k-skull" d="M0,-14C9,-14 17.500,-10.500 19.500,-2C20.500,3.500 19.500,8 15.500,11C11.500,14 5,15 0,15C-5,15 -11.500,14 -15.500,11C-19.500,8 -20.500,3.500 -19.500,-2C-17.500,-10.500 -9,-14 0,-14Z"/>
+  <clipPath id="k-skull-c"><use href="#k-skull"/></clipPath>
+  <path id="k-eye" d="M-13.800,-1.800C-12.400,-6.800 -6.200,-7 -4,.4C-6.200,4.200 -11.800,4 -13.800,-1.800Z"/>
+  <clipPath id="k-eye-c"><use href="#k-eye"/></clipPath>
+  <g id="k-ear">
+    <path class="g cf" d="M-17.800,-4C-19,-12 -18,-19.500 -15.800,-25C-10.500,-22 -6,-17 -3,-11Z"/>
+    <path class="ear" d="M-15.800,-7.500C-16.400,-12.500 -15.800,-17 -14.800,-20.800C-11.500,-18.300 -8.500,-15 -6.500,-11.500Z"/>
+    <path class="tf" d="M-13.800,-9.500L-12.900,-14.500M-11.200,-10L-10.100,-13.600"/>
+  </g>
+  <g id="kali-ears"><g id="kali-ear-l"><use href="#k-ear"/></g><g id="kali-ear-r" transform="scale(-1 1)"><use href="#k-ear"/></g></g>
+  <!-- markings, always clipped to the skull: brown tabby cap with the white blaze cut in, dark crown and forehead stripes -->
+  <g id="kali-mask">
+    <path class="g" d="M-22,-26L22,-26L22,4.500C17,7 11.500,6 8.500,2.500C6,-.5 4.500,-5 0,-9.500C-4.500,-5 -6,-.5 -8.500,2.500C-11.500,6 -17,7 -22,4.500Z"/>
+    <path class="d" d="M-7,-26L7,-26L5.500,-14.500C4,-13 2,-11.500 0,-9.500C-2,-11.500 -4,-13 -5.500,-14.500Z"/>
+    <path class="g" d="M-1.300,-26L1.300,-26L.9,-13.500L0,-12L-.9,-13.500Z"/>
+    <path class="s2" d="M-8.500,-8.500C-9.500,-10.500 -11,-12.500 -12.800,-13.600M8.500,-8.500C9.500,-10.500 11,-12.500 12.800,-13.600M-14.200,-2.600L-20,-4.800M14.200,-2.600L20,-4.800M-13.800,1.800C-16,2.600 -18,3.200 -20,3.400M13.800,1.800C16,2.600 18,3.200 20,3.400"/>
+  </g>
+  <g id="kali-face">
+    <ellipse class="sm" cx="-5.400" cy="7.300" rx="2.400" ry="1.500"/><ellipse class="sm" cx="5.400" cy="7.300" rx="2.400" ry="1.500"/>
+    <path class="nose" d="M-2.200,4.600Q0,4 2.200,4.600Q1.600,7 0,7.600Q-1.600,7 -2.200,4.600Z"/>
+    <path class="n" d="M0,7.600V9M0,9C-1,10.600 -3,10.700 -4,9.500M0,9C1,10.600 3,10.700 4,9.500"/>
+  </g>
+  <path id="kali-whiskers" class="wk" d="M-6.500,8.500Q-14,6.500 -23,6.500M-6.500,9.600Q-14,10 -23.500,11.500M-6,10.700Q-13,12.500 -20.500,16M6.500,8.500Q14,6.500 23,6.500M6.500,9.600Q14,10 23.500,11.500M6,10.700Q13,12.500 20.500,16"/>
+  <g id="kali-head">
+    <use href="#kali-ears"/><use href="#k-skull" class="w"/>
+    <g clip-path="url(#k-skull-c)"><use href="#kali-mask"/><ellipse class="ws" cx="0" cy="14.800" rx="7" ry="2"/></g>
+    <use href="#k-skull" class="c"/><use href="#kali-whiskers"/><use href="#kali-face"/>
+  </g>
+  <g id="k-eye-open">
+    <use href="#k-eye" fill="url(#iris-k)"/>
+    <g clip-path="url(#k-eye-c)"><ellipse cx="-8.900" cy="-1.400" rx="2" ry="3.200" fill="#2A2438"/><circle cx="-10.100" cy="-3.300" r="1" fill="#FFFDF8"/></g>
+    <use href="#k-eye" fill="none" stroke="#2A2438" stroke-width=".8"/>
+    <path class="lid" d="M-13.800,-1.800C-12.400,-6.800 -6.200,-7 -4,.4"/>
+  </g>
+  <g id="kali-eyes-open"><use href="#k-eye-open"/><use href="#k-eye-open" transform="scale(-1 1)"/></g>
+  <g id="kali-eyes-happy"><path class="shut" d="M-13.200,-.2Q-8.800,-5.200 -4.600,.5M13.200,-.2Q8.800,-5.200 4.600,.5"/></g>
+  <g id="kali-eyes-closed"><path class="shut" d="M-13.200,-1.600Q-9,2.800 -4.400,.3M13.200,-1.600Q9,2.800 4.400,.3"/></g>
+  <!-- head bowed over the bowl (EAT): same parts, but mask + face + happy eyes slide down 5 and squash to 0.8 inside the skull clip -->
+  <g id="kali-head-down">
+    <use href="#kali-ears"/><use href="#k-skull" class="w"/>
+    <g clip-path="url(#k-skull-c)"><g transform="translate(0 5) scale(1 .8)"><use href="#kali-mask"/><use href="#kali-face"/><use href="#kali-eyes-happy"/></g></g>
+    <use href="#k-skull" class="c"/><use href="#kali-whiskers" transform="translate(0 4.500)"/>
+  </g>
+
+  <!-- ================= MIȚURA: head (narrower chin, big ears, hooded eyes) ================= -->
+  <path id="m-skull" d="M0,-13C9,-13 17.500,-10 19.500,-2.500C20.500,2.500 18.500,7 14.500,10.500C10.500,13.500 5,14.500 0,14.500C-5,14.500 -10.500,13.500 -14.500,10.500C-18.500,7 -20.500,2.500 -19.500,-2.500C-17.500,-10 -9,-13 0,-13Z"/>
+  <clipPath id="m-skull-c"><use href="#m-skull"/></clipPath>
+  <path id="m-eye" d="M-13.400,-.6C-11.800,-3.900 -6.600,-4.100 -4.400,.8C-6.600,3.600 -11.600,3.400 -13.400,-.6Z"/>
+  <clipPath id="m-eye-c"><use href="#m-eye"/></clipPath>
+  <g id="m-ear">
+    <path class="f cf" d="M-19.300,-3.500C-20.800,-11.500 -20,-19 -17.500,-25C-12,-21.500 -8,-16.500 -5,-11Z"/>
+    <path class="ear" d="M-17.500,-6.500C-18.200,-12 -17.600,-17 -16.500,-21C-13,-18 -10.200,-14.500 -8.200,-10.800Z"/>
+    <path class="tf" d="M-15.800,-8L-14.800,-14M-13.200,-8.600L-12,-13"/>
+  </g>
+  <g id="mitura-ears"><g id="mitura-ear-l"><use href="#m-ear"/></g><g id="mitura-ear-r" transform="scale(-1 1)"><use href="#m-ear"/></g></g>
+  <!-- markings, always clipped to the skull: dark crown, rusty brows, pale eye rings, white muzzle, the tabby M, mascara lines and cheek stripes -->
+  <g id="mitura-mask">
+      <path class="fd" d="M-8,-26L8,-26L6,-12C4,-10.500 2,-9 0,-8.500C-2,-9 -4,-10.500 -6,-12Z"/>
+      <ellipse class="r" cx="-10.500" cy="-8.300" rx="4" ry="2.200"/><ellipse class="r" cx="10.500" cy="-8.300" rx="4" ry="2.200"/>
+      <ellipse class="fl" cx="-8.800" cy="-.4" rx="6.600" ry="5.400"/><ellipse class="fl" cx="8.800" cy="-.4" rx="6.600" ry="5.400"/>
+      <path class="m" d="M0,3.500C4.500,3.500 9.500,6 9.500,9.800C9.500,13.500 4.500,15.500 0,15.500C-4.500,15.500 -9.500,13.500 -9.500,9.800C-9.500,6 -4.500,3.500 0,3.500Z"/>
+      <path class="f" d="M-2.600,-3C-2.800,1 -3,3 -3.400,4.600L3.400,4.600C3,3 2.800,1 2.600,-3Z"/>
+      <path class="s2" d="M-2.200,-7L-2.800,-12.800M2.200,-7L2.800,-12.800M-6.200,-7.400C-6.600,-10 -7.600,-12 -9.400,-13M6.200,-7.400C6.600,-10 7.600,-12 9.400,-13M-13.800,-1.400L-20.500,-3.600M13.800,-1.400L20.500,-3.600M-14,2.600C-16.500,3.400 -18.500,4.800 -20.200,6.600M14,2.600C16.500,3.400 18.500,4.800 20.200,6.600M-12.500,6.800C-14.500,7.800 -16,9.200 -17,10.800M12.500,6.800C14.500,7.800 16,9.200 17,10.800"/>
+  </g>
+  <g id="mitura-face">
+    <path class="nose" d="M-2.600,4.200Q0,3.500 2.600,4.200Q1.900,7 0,7.800Q-1.900,7 -2.600,4.200Z"/>
+    <path class="n" d="M0,7.800V9.400M0,9.400C-1.200,11 -3.600,11 -4.600,9.800M0,9.400C1.200,11 3.600,11 4.600,9.800"/>
+  </g>
+  <path id="mitura-whiskers" class="wk" d="M-7,8.800Q-15,7 -24,7.500M-7,10Q-15,10.500 -24.500,12.500M-6.500,11.200Q-14,13 -21.500,17M7,8.800Q15,7 24,7.500M7,10Q15,10.500 24.500,12.500M6.500,11.200Q14,13 21.500,17"/>
+  <g id="mitura-head">
+    <use href="#mitura-ears"/><use href="#m-skull" class="f"/>
+    <g clip-path="url(#m-skull-c)"><use href="#mitura-mask"/></g>
+    <use href="#m-skull" class="c"/><use href="#mitura-whiskers"/><use href="#mitura-face"/>
+  </g>
+  <g id="m-eye-open">
+    <use href="#m-eye" fill="url(#iris-m)"/>
+    <g clip-path="url(#m-eye-c)"><ellipse cx="-8.800" cy="-.2" rx="1.700" ry="2.700" fill="#2A2438"/><circle cx="-9.900" cy="-1.700" r=".8" fill="#FFFDF8"/></g>
+    <use href="#m-eye" fill="none" stroke="#2A2438" stroke-width=".8"/>
+    <path class="lid" stroke-width="1.800" d="M-13.400,-.6C-11.800,-3.900 -6.600,-4.100 -4.400,.8"/>
+  </g>
+  <g id="mitura-eyes-open"><use href="#m-eye-open"/><use href="#m-eye-open" transform="scale(-1 1)"/></g>
+  <g id="mitura-eyes-happy"><path class="shut" d="M-13.200,.4Q-8.800,-4.400 -4.600,1M13.200,.4Q8.800,-4.400 4.600,1"/></g>
+  <g id="mitura-eyes-closed"><path class="shut" d="M-13.200,-.8Q-9,3.200 -4.400,.8M13.200,-.8Q9,3.200 4.400,.8"/></g>
+  <g id="mitura-head-down">
+    <use href="#mitura-ears"/><use href="#m-skull" class="f"/>
+    <g clip-path="url(#m-skull-c)"><g transform="translate(0 4.500) scale(1 .8)"><use href="#mitura-mask"/><use href="#mitura-face"/><use href="#mitura-eyes-happy"/></g></g>
+    <use href="#m-skull" class="c"/><use href="#mitura-whiskers" transform="translate(0 4)"/>
+  </g>
+
+  <!-- ================= KALI: bodies (short, round, low) ================= -->
+  <path id="ks-sit" d="M33,52C25,58 21,70 23,82C24,90 27,95 33,95L72,95C80,95 84,88 83,78C82,64 72,53 56,50Z"/>
+  <clipPath id="ks-sit-c"><use href="#ks-sit"/></clipPath>
+  <path id="kt-sit" d="M76,90C85,95 95,93 95,85C95,80 91.500,78.500 89.500,81"/>
+  <g id="kali-seat">
+    <g id="kali-sit-tail"><use href="#kt-sit" class="to"/><use href="#kt-sit" class="ti st"/><use href="#kt-sit" class="ti ss" pathLength="100" stroke-dasharray="7 13" stroke-dashoffset="-22" style="stroke-linecap:butt"/><use href="#kt-sit" class="ti ss" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-82"/></g>
+    <g id="kali-sit-body">
+      <use href="#ks-sit" class="w"/>
+      <g clip-path="url(#ks-sit-c)">
+        <path class="d" d="M56,48C64,51 71,57 74,65C70,70 64,68 61,62C58,58 56.500,53 56,48Z"/>
+        <path class="g" d="M71,63C79,67 86,75 87,87L80,88C76,84 72,80 70.500,74C69.500,70 70,66 71,63Z"/>
+        <path class="s2" d="M74,69C78,71 81,74 83,78M73,75C77,77 80,81 81,85"/>
+        <path class="sm" d="M38.300,64.600C39.800,63.600 41.800,64.400 41.500,66.400C41.300,68.300 40.200,69.500 38.900,69C37.500,68.400 37.200,65.600 38.300,64.600Z"/>
+        <ellipse class="ws" cx="44" cy="57.500" rx="12" ry="3.500"/>
+        <path class="ws" d="M52,78L52.500,95L58,95C55,87 56,80 60,75Z"/>
+      </g>
+      <path class="n" d="M31,80C30.200,84.500 30.500,88.500 31.500,91.500M41.500,82C41.800,85.500 41.700,89 41.300,92M52,79C53,84 52.500,89 51.500,92M58,95C54,85 58,74 69,70"/>
+      <use href="#ks-sit" class="c"/>
+      <ellipse class="w cf" cx="63" cy="93.400" rx="6.500" ry="3.200"/>
+      <ellipse class="w cf" cx="36.500" cy="93" rx="5.600" ry="3.400"/><ellipse class="w cf" cx="46.600" cy="93" rx="5.600" ry="3.400"/>
+      <path class="n" d="M34.800,93.600v2.200M38.200,93.600v2.200M44.900,93.600v2.200M48.300,93.600v2.200"/>
+    </g>
+  </g>
+
+  <path id="ks-walk" d="M26,62C30,53 42,51.500 53,52C64,52.500 73,54 76,62C79,70 77,79 70,82C62,85 52,84 45,84C38,84 30,83 26.500,77C23.500,72 23.500,67 26,62Z"/>
+  <clipPath id="ks-walk-c"><use href="#ks-walk"/></clipPath>
+  <path id="kt-walk" d="M75,63C83,61 87,52 84,42"/>
+
+  <path id="ks-eat" d="M32,78C33,70 40,65 49,63C56,61 62,56 69,56C78,56 84,64 84,76C84,87 80,95 73,95L38,95C32,95 31,86 32,78Z"/>
+  <clipPath id="ks-eat-c"><use href="#ks-eat"/></clipPath>
+  <path id="kt-eat" d="M82,90C88,93 94,91 96,86"/>
+
+  <path id="ks-sleep" d="M30,82C30,66 42,56 58,56C74,56 86,66 86,82C86,91 81,95 74,95L40,95C33,95 30,89 30,82Z"/>
+  <clipPath id="ks-sleep-c"><use href="#ks-sleep"/></clipPath>
+  <path id="kt-sleep" d="M84,85C88,96 70,97.500 54,95.500"/>
+
+  <!-- ================= MIȚURA: bodies (long, slim, upright) ================= -->
+  <path id="ms-sit" d="M35,42C31,50 30,61 31.500,72C32,80 32,87 31.500,91C31.300,93.500 32.500,95 35,95L70,95C77,94.500 80.500,87 78.500,76C76,62 66,48 52,41Z"/>
+  <clipPath id="ms-sit-c"><use href="#ms-sit"/></clipPath>
+  <path id="mt-sit" d="M77,88C84,96 72,98.500 56,96.500"/>
+  <g id="mitura-seat">
+    <g id="mitura-sit-body">
+      <use href="#ms-sit" class="f"/>
+      <g clip-path="url(#ms-sit-c)">
+        <path class="fd" d="M52,40C66,46 78,60 80,76C80.500,82 80,87 78,91C77,79 72,64 62,54C58,50 54,46 50,43Z"/>
+        <ellipse class="r" cx="40" cy="53" rx="10" ry="7.500"/><ellipse class="r" cx="65" cy="70" rx="6.500" ry="9"/>
+        <path class="lg" d="M30,81C36,77.500 46,77.500 51,81L51,96L30,96Z"/>
+        <path class="fd" d="M50.500,68L50,95L56,95C53,87 54,78 58,72Z"/>
+        <path class="s" d="M32,50C37,53.500 46,53.500 51,49.500M58,48C65,53 69,60 70,66M61,74C65,78 67,84 66,90M68,72C72,77 74,84 73,91M74.500,78C77,82 77.500,86 77,90"/>
+        <path class="s2" d="M31.500,57C37,60.500 45,60.500 50.500,57M53,50C58,54 61,59 62,63M32,77h4.500M32,82.500h4.500M32,88h4M46.500,77h4M46.500,82.500h4M46.500,88h3.500"/>
+      </g>
+      <path class="n" d="M41,72C41.400,78 41.200,86 40.800,92M50.500,66C51.500,74 51,84 50,92M56,95C52,84 56,73 66,69"/>
+      <use href="#ms-sit" class="c"/>
+      <ellipse class="lg cf" cx="36" cy="93" rx="5.400" ry="3.300"/><ellipse class="lg cf" cx="45.400" cy="93" rx="5.400" ry="3.300"/>
+      <path class="n" d="M34.300,93.600v2.200M37.700,93.600v2.200M43.700,93.600v2.200M47.100,93.600v2.200"/>
+    </g>
+    <g id="mitura-sit-tail"><use href="#mt-sit" class="to"/><use href="#mt-sit" class="ti sf"/><use href="#mt-sit" class="ti ss" pathLength="100" stroke-dasharray="8 15" stroke-dashoffset="-12" style="stroke-linecap:butt"/><use href="#mt-sit" class="ti ss" pathLength="100" stroke-dasharray="16 100" stroke-dashoffset="-84"/></g>
+  </g>
+
+  <path id="ms-walk" d="M27,56C32,50 46,49.500 58,50C70,50.500 81,51 85.500,56.500C88,61 87,67 83,69.500C76,71 68,69 58,69.500C48,70 38,72 32,70.500C26,69 24,61 27,56Z"/>
+  <clipPath id="ms-walk-c"><use href="#ms-walk"/></clipPath>
+  <path id="mt-walk" d="M85,56C90,60.500 95,60.500 99,54"/>
+
+  <path id="ms-eat" d="M30,76C31,68 38,63.500 48,61.500C58,59.500 66,55 76,55C86,55 92,62 92,74C92,86 88,95 80,95L36,95C30,95 29,84 30,76Z"/>
+  <clipPath id="ms-eat-c"><use href="#ms-eat"/></clipPath>
+  <path id="mt-eat" d="M90,89C95,93 100,93 104,89"/>
+
+  <path id="ms-sleep" d="M24,84C24,74 40,68 60,68C80,68 96,73 96,84C96,91 92,95 85,95L32,95C27,95 24,90 24,84Z"/>
+  <clipPath id="ms-sleep-c"><use href="#ms-sleep"/></clipPath>
+  <path id="mt-sleep" d="M93,88C98,92 103,92 106,88"/>
+
+  <!-- ================= POSES ================= -->
+  <symbol id="kali-sit" viewBox="0 0 100 100">
+    <use href="#kali-seat"/>
+    <g id="kali-sit-head" transform="translate(44 42)"><use href="#kali-head"/><use href="#kali-eyes-open"/></g>
+  </symbol>
+  <symbol id="kali-happy" viewBox="0 0 100 100">
+    <use href="#kali-seat"/>
+    <g id="kali-happy-head" transform="translate(44 42) rotate(-4 0 13)"><use href="#kali-head"/><use href="#kali-eyes-happy"/></g>
+  </symbol>
+  <symbol id="kali-walk" viewBox="0 0 100 100">
+    <g id="kali-walk-leg-far-front">
+      <path class="lo" stroke-width="10.800" d="M37,78L40.500,86.500"/><path class="lo" stroke-width="9" d="M40.500,86.500L42.500,92.500"/><ellipse class="ws cf" cx="41" cy="93.700" rx="4.600" ry="2.800"/>
+      <path class="li sws" stroke-width="7.400" d="M37,78L40.500,86.500"/><path class="li sws" stroke-width="5.600" d="M40.500,86.500L42.500,92.500"/>
+    </g>
+    <g id="kali-walk-leg-far-hind">
+      <path class="lo" stroke-width="13.400" d="M63,73L57,81"/><path class="lo" stroke-width="9.800" d="M57,81L61.500,87"/><path class="lo" stroke-width="8.800" d="M61.500,87L58.500,92.500"/><ellipse class="ws cf" cx="57" cy="93.700" rx="4.600" ry="2.800"/>
+      <path class="li sws" stroke-width="10" d="M63,73L57,81"/><path class="li sws" stroke-width="6.400" d="M57,81L61.500,87"/><path class="li sws" stroke-width="5.400" d="M61.500,87L58.500,92.500"/>
+    </g>
+    <g id="kali-walk-tail"><use href="#kt-walk" class="to"/><use href="#kt-walk" class="ti st"/><use href="#kt-walk" class="ti ss" pathLength="100" stroke-dasharray="7 13" stroke-dashoffset="-22" style="stroke-linecap:butt"/><use href="#kt-walk" class="ti ss" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-82"/></g>
+    <g id="kali-walk-legs-near-contour">
+      <path class="lo" stroke-width="13.400" d="M65,73L63,82"/><path class="lo" stroke-width="9.800" d="M63,82L71,87"/><path class="lo" stroke-width="8.800" d="M71,87L70.500,92.500"/><ellipse class="w cf" cx="69" cy="93.700" rx="4.600" ry="2.800"/>
+      <path class="lo" stroke-width="10.800" d="M35,78L31.500,86"/><path class="lo" stroke-width="9" d="M31.500,86L28,92.500"/><ellipse class="w cf" cx="26.300" cy="93.700" rx="4.600" ry="2.800"/>
+    </g>
+    <g id="kali-walk-body">
+      <use href="#ks-walk" class="w"/>
+      <g clip-path="url(#ks-walk-c)">
+        <path class="g" d="M35,50C43,49 50,50 53,52C53,60 49,66 43,66C38,65 34,58 35,50Z"/>
+        <path class="d" d="M35,50C42,49 48,49.500 53,52C52,56.500 47,58.500 42,57.500C38,56.500 35.500,53.500 35,50Z"/>
+        <path class="g" d="M58,49L82,49L82,70C77,73 70,72 65,67C61,62 59,56 58,49Z"/>
+        <path class="s2" d="M63,53C64,58 64,62 63,66M68.500,54C70,59 70.500,64 70,69M74,56C75.500,60 76,65 76,69M40,60C42,61 44.500,61 46.500,60"/>
+        <path class="ws" d="M28,80.500C40,79 58,79.500 71,79.500L73,86L26,86Z"/>
+      </g>
+      <use href="#ks-walk" class="c"/>
+    </g>
+    <g id="kali-walk-legs-near-coat">
+      <path class="li sw" stroke-width="10" d="M65,73L63,82"/><path class="li sw" stroke-width="6.400" d="M63,82L71,87"/><path class="li sw" stroke-width="5.400" d="M71,87L70.500,92.500"/>
+      <path class="li sw" stroke-width="7.400" d="M35,78L31.500,86"/><path class="li sw" stroke-width="5.600" d="M31.500,86L28,92.500"/>
+    </g>
+    <g id="kali-walk-head" transform="translate(24 50) rotate(-3)"><use href="#kali-head"/><use href="#kali-eyes-open"/></g>
+  </symbol>
+  <symbol id="kali-eat" viewBox="0 0 100 100">
+    <g id="kali-eat-tail"><use href="#kt-eat" class="to"/><use href="#kt-eat" class="ti st"/><use href="#kt-eat" class="ti ss" pathLength="100" stroke-dasharray="14 26" stroke-dashoffset="-30" style="stroke-linecap:butt"/><use href="#kt-eat" class="ti ss" pathLength="100" stroke-dasharray="24 100" stroke-dashoffset="-76"/></g>
+    <g id="kali-eat-body">
+      <use href="#ks-eat" class="w"/>
+      <g clip-path="url(#ks-eat-c)">
+        <path class="d" d="M47,62C54,58 60,55 66,55C67,61 62,67 56,69C51,70 48,67 47,62Z"/>
+        <path class="g" d="M70,50L90,50L90,80C84,80 79,76 76,70C73,64 71,57 70,50Z"/>
+        <path class="s2" d="M75,60C77,64 78,68 78,72M80,60C82,65 83,70 83,75"/>
+        <path class="ws" d="M45,82L45,95L60,95C58,89 58,84 61,80Z"/>
+      </g>
+      <path class="n" d="M45,83C44.500,87 44.500,90 45,93M60,95C57,86 62,76 73,73"/>
+      <use href="#ks-eat" class="c"/>
+      <ellipse class="w cf" cx="63" cy="93.500" rx="7" ry="3.100"/><ellipse class="w cf" cx="40" cy="93.500" rx="5.600" ry="3.200"/>
+    </g>
+    <g id="kali-eat-head" transform="translate(25 80) rotate(5)"><use href="#kali-head-down"/></g>
+  </symbol>
+  <symbol id="kali-sleep" viewBox="0 0 100 100">
+    <g id="kali-sleep-body">
+      <use href="#ks-sleep" class="w"/>
+      <g clip-path="url(#ks-sleep-c)">
+        <path class="d" d="M46,54C54,50 64,51 70,56C68,65 60,68 53,66C48,64 45,59 46,54Z"/>
+        <path class="g" d="M70,50L92,50L92,84C85,84 80,78 77,71C74,64 72,57 70,50Z"/>
+        <path class="s2" d="M75,62C77.500,66 78.500,70 78.500,74M80.500,62C83,67 84,72 84,77"/>
+        <path class="ws" d="M46,88H64V96H46Z"/>
+      </g>
+      <path class="n" d="M64,95C61,85 66,76 78,74"/>
+      <use href="#ks-sleep" class="c"/>
+    </g>
+    <g id="kali-sleep-tail"><use href="#kt-sleep" class="to"/><use href="#kt-sleep" class="ti st"/><use href="#kt-sleep" class="ti ss" pathLength="100" stroke-dasharray="7 13" stroke-dashoffset="-22" style="stroke-linecap:butt"/><use href="#kt-sleep" class="ti ss" pathLength="100" stroke-dasharray="18 100" stroke-dashoffset="-82"/></g>
+    <ellipse class="w cf" cx="47" cy="93.800" rx="5.400" ry="2.800"/>
+    <g id="kali-sleep-head" transform="translate(36 79) rotate(-5)"><use href="#kali-head"/><use href="#kali-eyes-closed"/></g>
+  </symbol>
+
+  <symbol id="mitura-sit" viewBox="0 0 100 100">
+    <use href="#mitura-seat"/>
+    <g id="mitura-sit-head" transform="translate(42 30)"><use href="#mitura-head"/><use href="#mitura-eyes-open"/></g>
+  </symbol>
+  <symbol id="mitura-happy" viewBox="0 0 100 100">
+    <use href="#mitura-seat"/>
+    <g id="mitura-happy-head" transform="translate(42 30) rotate(4 0 13)"><use href="#mitura-head"/><use href="#mitura-eyes-happy"/></g>
+  </symbol>
+  <symbol id="mitura-walk" viewBox="0 0 100 100">
+    <g id="mitura-walk-leg-far-front">
+      <path class="lo" stroke-width="9.800" d="M37,66L41.500,80"/><path class="lo" stroke-width="8.400" d="M41.500,80L43.500,92.500"/><ellipse class="lgd cf" cx="42" cy="93.700" rx="4.400" ry="2.700"/>
+      <path class="li sfd" stroke-width="6.400" d="M37,66L41.500,80"/><path class="li slgd" stroke-width="5" d="M41.500,80L43.500,92.500"/>
+    </g>
+    <g id="mitura-walk-leg-far-hind">
+      <path class="lo" stroke-width="12.400" d="M75,63L67,74"/><path class="lo" stroke-width="9" d="M67,74L72.500,83.500"/><path class="lo" stroke-width="8.200" d="M72.500,83.500L68.500,92.500"/><ellipse class="lgd cf" cx="67" cy="93.700" rx="4.400" ry="2.700"/>
+      <path class="li sfd" stroke-width="9" d="M75,63L67,74"/><path class="li slgd" stroke-width="5.600" d="M67,74L72.500,83.500"/><path class="li slgd" stroke-width="4.800" d="M72.500,83.500L68.500,92.500"/>
+    </g>
+    <g id="mitura-walk-tail"><use href="#mt-walk" class="to"/><use href="#mt-walk" class="ti sf"/><use href="#mt-walk" class="ti ss" pathLength="100" stroke-dasharray="6 11" stroke-dashoffset="-10" style="stroke-linecap:butt"/><use href="#mt-walk" class="ti ss" pathLength="100" stroke-dasharray="16 100" stroke-dashoffset="-84"/></g>
+    <g id="mitura-walk-legs-near-contour">
+      <path class="lo" stroke-width="12.400" d="M77,63L73.500,75.500"/><path class="lo" stroke-width="9" d="M73.500,75.500L83,84"/><path class="lo" stroke-width="8.200" d="M83,84L82,92.500"/><ellipse class="lg cf" cx="80.500" cy="93.700" rx="4.400" ry="2.700"/>
+      <path class="lo" stroke-width="9.800" d="M35,66L32,80"/><path class="lo" stroke-width="8.400" d="M32,80L28,92.500"/><ellipse class="lg cf" cx="26.300" cy="93.700" rx="4.400" ry="2.700"/>
+    </g>
+    <g id="mitura-walk-body">
+      <use href="#ms-walk" class="f"/>
+      <g clip-path="url(#ms-walk-c)">
+        <path class="fd" d="M24,46H90V56C74,53 42,53 24,58Z"/>
+        <ellipse class="r" cx="56" cy="62" rx="11" ry="5"/><ellipse class="r" cx="33" cy="61" rx="6" ry="6"/>
+        <path class="lg" d="M30,67.500C42,66 64,66 82,66.500L84,73L28,73Z"/>
+        <path class="s" d="M44,50.500C45,56 44,62 42.500,67M52,50C53.500,56 53,63 51.500,68M60,50C62,56 61.500,62 60.500,67M68,50.500C70,56 70,61 69.500,66M76,51.500C78,56 78.500,61 78,65"/>
+      </g>
+      <use href="#ms-walk" class="c"/>
+    </g>
+    <g id="mitura-walk-legs-near-coat">
+      <path class="li sf" stroke-width="9" d="M77,63L73.500,75.500"/><path class="li slg" stroke-width="5.600" d="M73.500,75.500L83,84"/><path class="li slg" stroke-width="4.800" d="M83,84L82,92.500"/>
+      <path class="li sf" stroke-width="6.400" d="M35,66L32,80"/><path class="li slg" stroke-width="5" d="M32,80L28,92.500"/>
+      <path class="s2" d="M72.400,67l6.800,1.900M71.600,71.500l6.400,1.800M76.300,80.200l2.800,-3.200M80.400,88.500h4M31.400,73.500l5,-1.100M29.400,85l4,-1.200M28.200,89.200l3.800,-1.100"/>
+    </g>
+    <g id="mitura-walk-head" transform="translate(22 44) rotate(-2)"><use href="#mitura-head"/><use href="#mitura-eyes-open"/></g>
+  </symbol>
+  <symbol id="mitura-eat" viewBox="0 0 100 100">
+    <g id="mitura-eat-tail"><use href="#mt-eat" class="to"/><use href="#mt-eat" class="ti sf"/><use href="#mt-eat" class="ti ss" pathLength="100" stroke-dasharray="12 22" stroke-dashoffset="-24" style="stroke-linecap:butt"/><use href="#mt-eat" class="ti ss" pathLength="100" stroke-dasharray="22 100" stroke-dashoffset="-78"/></g>
+    <g id="mitura-eat-body">
+      <use href="#ms-eat" class="f"/>
+      <g clip-path="url(#ms-eat-c)">
+        <path class="fd" d="M28,46H96V68C92,61 86,59 76,59C67,59 58,63.500 48,65.500C40,67 33,70 28,76Z"/>
+        <ellipse class="r" cx="62" cy="72" rx="10" ry="6"/><ellipse class="r" cx="38" cy="75" rx="6" ry="5"/>
+        <path class="fd" d="M43,82L43,95L64,95C61,89 62,84 65,80Z"/>
+        <path class="s" d="M52,61C53.500,66 53,71 51.500,76M60,58.500C62,64 62,70 60.500,75M68,56C70.500,62 71,68 70,73M76,55C79,60 80.500,66 80,71M75,79C79,82 81,87 80.500,92M83,77C87,81 88.500,87 88,92"/>
+      </g>
+      <path class="n" d="M43,83C42.500,87 42.500,90 43,93M64,95C60,86 65,76 79,73"/>
+      <use href="#ms-eat" class="c"/>
+      <ellipse class="lg cf" cx="67" cy="93.500" rx="7.500" ry="3.100"/><ellipse class="lg cf" cx="38" cy="93.500" rx="5.600" ry="3.200"/>
+    </g>
+    <g id="mitura-eat-head" transform="translate(23 80) rotate(5)"><use href="#mitura-head-down"/></g>
+  </symbol>
+  <symbol id="mitura-sleep" viewBox="0 0 100 100">
+    <g id="mitura-sleep-tail"><use href="#mt-sleep" class="to"/><use href="#mt-sleep" class="ti sf"/><use href="#mt-sleep" class="ti ss" pathLength="100" stroke-dasharray="12 22" stroke-dashoffset="-24" style="stroke-linecap:butt"/><use href="#mt-sleep" class="ti ss" pathLength="100" stroke-dasharray="22 100" stroke-dashoffset="-78"/></g>
+    <g id="mitura-sleep-body">
+      <use href="#ms-sleep" class="f"/>
+      <g clip-path="url(#ms-sleep-c)">
+        <path class="fd" d="M22,60H100V80C94,73 80,71.500 60,71.500C42,71.500 30,75 22,82Z"/>
+        <ellipse class="r" cx="60" cy="83" rx="12" ry="5"/>
+        <path class="s" d="M48,69.500C49.500,74 49,79 47.500,83M57,68.500C59,73 59,79 58,84M66,68.500C68,73 68.500,78 68,83M75,69.500C77.500,74 78.500,78 78.500,82M78,85C81,87 82.500,90 82,93M86,83C89,86 90.500,89 90,93"/>
+      </g>
+      <path class="n" d="M70,95C68,88 72,81 84,79"/>
+      <use href="#ms-sleep" class="c"/>
+    </g>
+    <ellipse class="lg cf" cx="21" cy="94" rx="5.400" ry="2.600"/><ellipse class="lg cf" cx="12" cy="93.800" rx="5.400" ry="2.600"/>
+    <g id="mitura-sleep-head" transform="translate(25 79) rotate(6)"><use href="#mitura-head"/><use href="#mitura-eyes-closed"/></g>
+  </symbol>
+
+  <!-- ================= the room, unchanged (from mockup.html) ================= -->
+  <pattern id="stencil" width="48" height="40" patternUnits="userSpaceOnUse">
+    <g fill="#B2CCBD"><circle cx="12" cy="6.500" r="1.700"/><circle cx="12" cy="13.500" r="1.700"/><circle cx="8.500" cy="10" r="1.700"/><circle cx="15.500" cy="10" r="1.700"/>
+    <circle cx="36" cy="26.500" r="1.700"/><circle cx="36" cy="33.500" r="1.700"/><circle cx="32.500" cy="30" r="1.700"/><circle cx="39.500" cy="30" r="1.700"/></g>
+  </pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE39A" stop-opacity=".7"/><stop offset="1" stop-color="#FFE39A" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCDE8"/><stop offset="1" stop-color="#DCEFF7"/></linearGradient>
+  <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18224A"/><stop offset="1" stop-color="#3A4A80"/></linearGradient>
+  <g id="plant"><path class="k" fill="#C9713F" d="M179 128h20l-3 16h-14z"/><g class="k" fill="#3F6B4A" stroke-width="1.500"><circle cx="182" cy="122" r="6"/><circle cx="195" cy="121" r="6"/><circle cx="189" cy="117" r="7"/></g><g class="k" fill="#D9574A" stroke-width="1.500"><circle cx="184" cy="111" r="4"/><circle cx="194" cy="109" r="4.500"/><circle cx="189" cy="104" r="4"/></g></g>
+  <g id="plant-night" stroke="#1A1E3C" stroke-linejoin="round"><path fill="#5E3A2A" stroke-width="2" d="M179 128h20l-3 16h-14z"/><g fill="#22342E" stroke-width="1.500"><circle cx="182" cy="122" r="6"/><circle cx="195" cy="121" r="6"/><circle cx="189" cy="117" r="7"/></g><g fill="#7C3238" stroke-width="1.500"><circle cx="184" cy="111" r="4"/><circle cx="194" cy="109" r="4.500"/><circle cx="189" cy="104" r="4"/></g></g>
+  <symbol id="room" viewBox="0 0 336 404">
+    <rect width="336" height="242" fill="#C9DDD0"/><rect width="336" height="242" fill="url(#stencil)"/>
+    <rect y="242" width="336" height="162" fill="#C99766"/>
+    <path d="M0 270h336M0 298h336M0 326h336M0 354h336M0 382h336M84 242v28M185 270v28M286 298v28M84 326v28M185 354v28M286 382v22" stroke="#A87745" stroke-width="2"/>
+    <rect x="-4" y="236" width="344" height="11" fill="#EFE8D8" stroke="#2A2438" stroke-width="1.500"/>
+    <ellipse class="k" cx="168" cy="353.500" rx="134" ry="30.500" fill="#EDE4D0"/>
+    <ellipse cx="168" cy="353.500" rx="121" ry="25" fill="none" stroke="#B93A2E" stroke-width="4"/>
+    <ellipse cx="168" cy="353.500" rx="104" ry="19.500" fill="none" stroke="#3F6B4A" stroke-width="3"/>
+    <ellipse cx="168" cy="353.500" rx="84" ry="14" fill="none" stroke="#B93A2E" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <g transform="translate(0 38)">
+    <rect class="k" x="111" y="28" width="101" height="117" rx="6" fill="#FFFDF8"/>
+    <rect x="117" y="34" width="89" height="105" fill="url(#dsky)" stroke="#2A2438" stroke-width="1.500"/>
+    <circle cx="139" cy="63" r="10" fill="#F2C45A" stroke="#2A2438" stroke-width="1.500"/>
+    <g fill="#FFFDF8"><circle cx="168" cy="99" r="8"/><circle cx="176" cy="95" r="10.500"/><circle cx="185" cy="99" r="8"/></g>
+    <path d="M161.500 34v105M117 86.500h89" stroke="#FFFDF8" stroke-width="4.500"/>
+    <rect class="k" x="105" y="145" width="113" height="7" rx="2" fill="#FFFDF8"/>
+    <use href="#plant"/>
+    <rect class="k" x="98" y="22" width="21" height="126" rx="8" fill="#FFFDF8"/><rect class="k" x="204" y="22" width="21" height="126" rx="8" fill="#FFFDF8"/>
+    <path d="M101 134h15M101 139h15M207 134h15M207 139h15" stroke="#B93A2E" stroke-width="2"/>
+    <path d="M92 22h139" stroke="#7A5234" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(0 24)">
+    <path d="M255 41l20.500-12 20.500 12" fill="none" stroke="#2A2438" stroke-width="1.500"/><circle cx="275.500" cy="29" r="2.500" fill="#2A2438"/>
+    <rect class="k" x="242" y="40" width="67" height="97" rx="4" fill="#9A6A42"/><rect x="248" y="46" width="55" height="85" fill="#FFFDF8" stroke="#2A2438" stroke-width="1.500"/>
+    </g>
+    <rect class="k" x="255" y="339" width="74" height="49" rx="10" fill="#6F8FA8"/><rect x="260" y="333" width="64" height="14" rx="6" fill="#E8D9B5" stroke="#2A2438" stroke-width="1.500"/><ellipse cx="284" cy="334" rx="5" ry="3.500" fill="#7A5234"/><rect class="k" x="255" y="339" width="74" height="12" rx="6" fill="#8FAFC6"/>
+    <circle cx="37" cy="137" r="132" fill="url(#glow)" style="opacity:var(--glow,1)"/>
+    <path d="M37 137v218" stroke="#2A2438" stroke-width="7"/><path d="M37 137v218" stroke="#7A5234" stroke-width="3.500"/>
+    <ellipse class="k" cx="37" cy="357" rx="18" ry="6.500" fill="#7A5234"/>
+    <path d="M49 137v22" stroke="#2A2438" stroke-width="1.500"/><circle class="k" cx="49" cy="162" r="3.800" fill="#D9574A" stroke-width="1.500"/>
+    <path class="k" d="M21.500 73h31L66 137H8z" style="fill:var(--shade,#F2C45A)"/>
+  </symbol>
+  <g id="backdrop"><rect width="100" height="70" fill="#C9DDD0"/><rect y="70" width="100" height="30" fill="#C99766"/><rect x="-2" y="68.500" width="104" height="3" fill="#EFE8D8" stroke="#2A2438" stroke-width=".5"/><ellipse cx="50" cy="95" rx="46" ry="9" fill="#EDE4D0" stroke="#2A2438" stroke-width=".7"/><ellipse cx="50" cy="95" rx="40" ry="7" fill="none" stroke="#B93A2E" stroke-width="1.200"/></g>
+  <g id="cell"><path d="M-10 96h120" stroke="#E4DCCB" stroke-width="1"/><rect class="box" width="100" height="100"/></g>
+</defs>
+</svg>
+<style>.k{stroke:#2A2438;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}</style>
+
+<h1>Kali și Mițura</h1>
+
+<h2>1 · Șezând</h2>
+<div class="row">
+  <figure><svg class="big" viewBox="-6 -4 112 112"><use href="#backdrop" transform="translate(-6 -4) scale(1.12)"/><use class="kali" href="#kali-sit" width="100" height="100"/></svg><figcaption>Kali</figcaption></figure>
+  <figure><svg class="big" viewBox="-6 -4 112 112"><use href="#backdrop" transform="translate(-6 -4) scale(1.12)"/><use class="mitura" href="#mitura-sit" width="100" height="100" transform="translate(100 0) scale(-1 1)"/></svg><figcaption>Mițura (oglindită, ca în cameră)</figcaption></figure>
+</div>
+
+<h2>2 · Ipostaze</h2>
+<div class="row">
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="kali" href="#kali-sit" width="100" height="100"/></svg><figcaption>Kali · kali-sit</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="kali" href="#kali-walk" width="100" height="100"/></svg><figcaption>Kali · kali-walk</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="kali" href="#kali-eat" width="100" height="100"/></svg><figcaption>Kali · kali-eat</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="kali" href="#kali-happy" width="100" height="100"/></svg><figcaption>Kali · kali-happy</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="kali" href="#kali-sleep" width="100" height="100"/></svg><figcaption>Kali · kali-sleep</figcaption></figure>
+  <figure><svg class="pose night" viewBox="-10 -10 120 120" style="background:#4A4658"><use class="kali" href="#kali-sleep" width="100" height="100"/></svg><figcaption>Kali · kali-sleep, noaptea</figcaption></figure>
+</div>
+<div class="row" style="margin-top:14px">
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="mitura" href="#mitura-sit" width="100" height="100"/></svg><figcaption>Mițura · mitura-sit</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="mitura" href="#mitura-walk" width="100" height="100"/></svg><figcaption>Mițura · mitura-walk</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="mitura" href="#mitura-eat" width="100" height="100"/></svg><figcaption>Mițura · mitura-eat</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="mitura" href="#mitura-happy" width="100" height="100"/></svg><figcaption>Mițura · mitura-happy</figcaption></figure>
+  <figure><svg class="pose" viewBox="-10 -10 120 120"><use href="#cell"/><use class="mitura" href="#mitura-sleep" width="100" height="100"/></svg><figcaption>Mițura · mitura-sleep</figcaption></figure>
+  <figure><svg class="pose night" viewBox="-10 -10 120 120" style="background:#4A4658"><use class="mitura" href="#mitura-sleep" width="100" height="100"/></svg><figcaption>Mițura · mitura-sleep, noaptea</figcaption></figure>
+</div>
+
+<h2>3 · În cameră, la mărimea reală</h2>
+<div class="row" style="padding-bottom:40px">
+  <figure><svg class="room" viewBox="0 0 336 404">
+    <use href="#room" width="336" height="404"/>
+    <use class="kali" href="#kali-sit" x="44" y="250" width="114" height="114"/>
+    <use class="mitura" href="#mitura-sit" x="151" y="250" width="114" height="114" transform="translate(416 0) scale(-1 1)"/>
+  </svg><figcaption>Ziua</figcaption></figure>
+  <figure><svg class="room" viewBox="0 0 336 404">
+    <use href="#room" width="336" height="404"/>
+    <use class="kali" href="#kali-walk" x="22" y="262" width="114" height="114"/>
+    <use class="mitura" href="#mitura-eat" x="152" y="248" width="114" height="114"/>
+    <g transform="translate(124 326) scale(1.6)"><circle cx="8" cy="9" r="1.800" fill="#A87745" class="k"/><circle cx="12" cy="7.500" r="1.800" fill="#A87745" class="k"/><circle cx="16" cy="9" r="1.800" fill="#A87745" class="k"/><path class="k" fill="#D9574A" d="M3 12h18l-2.200 7.200a1.500 1.500 0 0 1-1.400 1H6.600a1.500 1.500 0 0 1-1.400-1z"/></g>
+  </svg><figcaption>Ziua: Kali merge, Mițura mănâncă</figcaption></figure>
+  <figure><svg class="room" viewBox="0 0 336 404">
+    <use href="#room" width="336" height="404"/>
+    <use class="mitura" href="#mitura-walk" x="30" y="252" width="114" height="114"/>
+    <use class="kali" href="#kali-happy" x="150" y="254" width="114" height="114" transform="translate(414 0) scale(-1 1)"/>
+  </svg><figcaption>Ziua: Mițura merge, Kali e mângâiată</figcaption></figure>
+  <figure><svg class="room night" viewBox="0 0 336 404">
+    <use href="#room" width="336" height="404" style="--glow:0;--shade:#B9AC93"/>
+    <rect width="336" height="404" fill="#10183A" opacity=".6"/>
+    <path d="M126 250h84l44 154H112z" fill="#DDE6FF" opacity=".1"/>
+    <g transform="translate(0 38)"><rect x="117" y="34" width="89" height="105" fill="url(#nsky)"/><circle cx="181" cy="63" r="11" fill="#FFF3C4"/>
+    <g fill="#FFFDF8"><circle cx="135" cy="55" r="1.600"/><circle cx="148" cy="92" r="1.600"/><circle cx="163" cy="48" r="1.600"/><circle cx="130" cy="120" r="1.600"/><circle cx="197" cy="96" r="1.600"/></g>
+    <path d="M161.500 34v105M117 86.500h89" stroke="#8D93B5" stroke-width="4.500"/>
+    <use href="#plant-night"/></g>
+    <use class="kali" href="#kali-sleep" x="44" y="250" width="114" height="114"/>
+    <use class="mitura" href="#mitura-sleep" x="151" y="250" width="114" height="114" transform="translate(416 0) scale(-1 1)"/>
+  </svg><figcaption>Noaptea</figcaption></figure>
+</div>
+</body>
+</html>

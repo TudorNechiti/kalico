@@ -48,7 +48,7 @@ object Cats {
     /** Brown tabby: dark stripes, a pale muzzle and a lighter chest. */
     val mitura = CatProfile(
         id = CatId.MITURA,
-        name = "Mitura",
+        name = "Mițura",
         look = CatLook(
             fur = Color(0xFFA37F60),
             belly = Color(0xFFCBA983),
