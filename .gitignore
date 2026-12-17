@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+captures/
+.cxx/
+# Original photos from Google Drive (large, private) - processed copies live in app/src/main/assets/memories
+raw-photos/
+# Signing keys
+*.jks
+*.keystore
+keystore.properties
+# API keys (used by fe-kal-fable)
+.env

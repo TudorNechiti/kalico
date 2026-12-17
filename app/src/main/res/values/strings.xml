@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Kalico</string>
+
+    <string name="tab_home">Home</string>
+    <string name="tab_memories">Memories</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Care tools -->
+    <string name="tool_pet">Pet</string>
+    <string name="tool_food">Food</string>
+    <string name="tool_clean">Clean</string>
+    <string name="tool_play">Play</string>
+    <string name="hint_pet">Stroke a cat to pet it. Tap the lamp for bedtime.</string>
+    <string name="hint_food">Drag the bowl to a hungry cat</string>
+    <string name="hint_clean">Rub a cat gently to make it shiny</string>
+    <string name="hint_play">Move the yarn and watch them chase it</string>
+    <string name="hint_night">Shh… they are sleeping. Tap the lamp to wake them.</string>
+
+    <!-- Needs -->
+    <string name="need_food">Food</string>
+    <string name="need_clean">Clean</string>
+    <string name="need_play">Fun</string>
+    <string name="need_energy">Energy</string>
+    <string name="hearts_description">%1$d hearts</string>
+
+    <!-- Memories -->
+    <string name="memories_title">Through the years</string>
+    <string name="filter_both">Both</string>
+    <string name="memories_empty_title">The photos are on their way!</string>
+    <string name="memories_empty_body">Soon you will find Kali and Mitura\'s memories here, year by year.</string>
+    <string name="close">Close</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_language">Language</string>
+    <string name="lang_system">Same as the phone</string>
+    <string name="lang_ro" translatable="false">Română</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="settings_about">Made with love for Kali and Mitura</string>
+</resources>

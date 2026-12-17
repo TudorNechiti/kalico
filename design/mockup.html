@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kalico: machetă de design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--fb:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;--fd:"Fraunces",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+body{margin:0;background:#EAE4D6;color:#2A2438;font:18px/1.5 var(--fb)}
+header,footer{max-width:760px;margin:0 auto;padding:28px 20px 8px}
+h1{font:700 34px/1.15 var(--fd);margin:0 0 8px}
+h2{font:700 22px/1.2 var(--fd);margin:0 0 6px}
+p{margin:0 0 12px}
+main{display:flex;flex-wrap:wrap;gap:36px 28px;justify-content:center;padding:20px 12px 40px}
+figure{margin:0;width:372px;max-width:100%}
+figcaption{padding:12px 6px 0;font-size:17px}
+figcaption b{font:700 20px var(--fd);display:block}
+.ph{display:block;width:100%;height:auto;border:6px solid #2A2438;border-radius:30px;background:var(--bg)}
+.sw{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:8px 0 0;list-style:none;font-size:15px}
+.sw li{padding:8px 12px;border:2px solid #2A2438;border-radius:12px}
+
+/* tokens */
+.day{--bg:#F6F2E9;--card:#FFFDF8;--txt:#2A2438;--soft:#5C5468;--line:#2A2438;--sel:#F2C45A;--ink:#2A2438;--track:#E4DCCB;--ok:#3F6B4A;--mid:#A0690C;--nf:#FFFDF8;--low:#B93A2E}
+.night{--bg:#1B2140;--card:#262D52;--txt:#F3EBDD;--soft:#C3C7DD;--line:#7B84B5;--sel:#F3E2A9;--ink:#F3EBDD;--track:#3A4270;--ok:#8CC79A;--mid:#E8B455;--nf:#262D52;--low:#F08A7A}
+.kali{--fur:#2E2A33;--belly:#F7F3EC;--muzzle:#F7F3EC;--sock:#F7F3EC;--stripe:#2E2A33;--eye:#E3B94C;--feat:#F3EBDD;--mf:#2A2438}
+.mitura{--fur:#E0913F;--belly:#F6D9B0;--muzzle:#FBEBD3;--sock:#FBEBD3;--stripe:#B5651F;--eye:#7FA653;--feat:#2A2438;--mf:#2A2438}
+
+/* asleep in the dark: coat 35 % towards the veil colour, outline in moonlight */
+.night .kali{--fur:#242435;--belly:#A6A6AE;--muzzle:#A6A6AE;--sock:#A6A6AE;--stripe:#242435;--cl:#AEB8E6}
+.night .mitura{--fur:#97673D;--belly:#A69986;--muzzle:#A99F9D;--sock:#A99F9D;--stripe:#7B4A28;--cl:#AEB8E6}
+
+text{font-family:var(--fb);fill:var(--txt)}
+.d{font-family:var(--fd);font-weight:700}
+.m{text-anchor:middle}
+.s17{font-size:17px}.s19{font-size:19px}.w6{font-weight:600}.w7{font-weight:700}
+.soft{fill:var(--soft)}
+.ic{fill:none;stroke:var(--ic,var(--ink));stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k{stroke:#2A2438;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.cat{stroke:var(--cl,#2A2438);stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+.st{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:6 5;stroke-linecap:round}
+.card{fill:var(--card);stroke:var(--line);stroke-width:2}
+.sh{fill:var(--line)}
+</style>
+</head>
+<body>
+
+<!-- ===== shared drawings ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <pattern id="stencil" width="48" height="40" patternUnits="userSpaceOnUse">
+    <g fill="#B2CCBD"><circle cx="12" cy="6.5" r="1.7"/><circle cx="12" cy="13.5" r="1.7"/><circle cx="8.5" cy="10" r="1.7"/><circle cx="15.5" cy="10" r="1.7"/>
+    <circle cx="36" cy="26.5" r="1.7"/><circle cx="36" cy="33.5" r="1.7"/><circle cx="32.5" cy="30" r="1.7"/><circle cx="39.5" cy="30" r="1.7"/></g>
+  </pattern>
+  <radialGradient id="glow"><stop offset="0" stop-color="#FFE39A" stop-opacity=".7"/><stop offset="1" stop-color="#FFE39A" stop-opacity="0"/></radialGradient>
+  <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9CCDE8"/><stop offset="1" stop-color="#DCEFF7"/></linearGradient>
+  <linearGradient id="nsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18224A"/><stop offset="1" stop-color="#3A4A80"/></linearGradient>
+  <clipPath id="rc"><rect width="336" height="404" rx="24"/></clipPath>
+  <clipPath id="list"><rect y="216" width="360" height="492"/></clipPath>
+
+  <!-- icons, 24 grid, 2 px ink line, one flat fill -->
+  <symbol id="i-hand" viewBox="0 0 24 24"><g class="ic"><path fill="#F6D9B0" d="M8 21c-2.5-2-3.5-5-3.5-8V8.5a1.6 1.6 0 0 1 3.2 0V5a1.6 1.6 0 0 1 3.2 0V4.5a1.6 1.6 0 0 1 3.2 0V6a1.6 1.6 0 0 1 3.2 0v5.5c1.6-1.6 4-.6 3.3 1.4L17.2 17.500c-.5 1.400-1.500 2.600-2.900 3.500z"/><path d="M7.700 8.500V12M10.900 5v7M14.100 6v6"/></g></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><g class="ic"><circle cx="8" cy="9" r="1.8" fill="#A87745"/><circle cx="12" cy="7.500" r="1.8" fill="#A87745"/><circle cx="16" cy="9" r="1.8" fill="#A87745"/><path fill="#D9574A" d="M3 12h18l-2.200 7.200a1.500 1.500 0 0 1-1.400 1H6.600a1.500 1.500 0 0 1-1.400-1z"/></g></symbol>
+  <symbol id="i-sponge" viewBox="0 0 24 24"><g class="ic"><rect x="3" y="11" width="15" height="9.500" rx="3" fill="#F2C45A"/><path d="M7 14.500h.01M11 16.500h.01M14 14h.01"/><circle cx="17.500" cy="6" r="2.500" fill="#DCEFF7"/><circle cx="11.500" cy="6.500" r="1.500" fill="#DCEFF7"/><circle cx="21" cy="10.500" r="1.300" fill="#DCEFF7"/></g></symbol>
+  <symbol id="i-yarn" viewBox="0 0 24 24"><g class="ic"><circle cx="11" cy="12" r="8" fill="#D9574A"/><path d="M5.500 8.500c4 1 8.500 4 10.500 9M3.500 13c4 0 7.500 3 8.500 7M9 4.500c4 1 8.500 5 9.500 9.500M17.500 17.500c2 2 3.500.5 5 2.500"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><g class="ic"><path fill="#F2C45A" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></g></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><g class="ic"><path fill="var(--if,#FFFDF8)" d="M5.500 10.500V20h13v-9.500L12 5z"/><path d="M2.500 12 12 4l9.500 8"/><path fill="#D9574A" d="M10 20v-5.500h4V20z"/></g></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><g class="ic"><rect x="6.500" y="3.500" width="15" height="13" rx="1.500" fill="var(--if,#FFFDF8)" transform="rotate(8 14 10)"/><rect x="2.500" y="6.500" width="16" height="14" rx="1.500" fill="var(--if,#FFFDF8)"/><circle cx="7.500" cy="11" r="1.600" fill="#F2C45A"/><path d="M3 18l4.500-3.500 3.500 2.500 3-2 4 3"/></g></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g class="ic"><path stroke-width="3.400" stroke-linecap="butt" d="M12 2v4M12 18v4M2 12h4M18 12h4M4.900 4.900l2.900 2.900M16.200 16.200l2.900 2.900M19.100 4.900l-2.900 2.900M7.800 16.200l-2.900 2.900"/><circle cx="12" cy="12" r="6.500" fill="var(--if,#FFFDF8)"/><circle cx="12" cy="12" r="2.500"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><g class="ic"><path fill="#D9574A" d="M12 20.500S4 15.800 4 10.300A4.300 4.300 0 0 1 12 8a4.300 4.300 0 0 1 8 2.300c0 5.500-8 10.200-8 10.200z"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g class="ic"><path stroke-width="3" d="M4.500 12.500l5 5 10-11"/></g></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><g fill="var(--ic,var(--ink))"><ellipse cx="12" cy="16" rx="5.200" ry="4.200"/><circle cx="5.300" cy="10.500" r="2.100"/><circle cx="9.500" cy="6.500" r="2.300"/><circle cx="14.500" cy="6.500" r="2.300"/><circle cx="18.700" cy="10.500" r="2.100"/></g></symbol>
+
+  <!-- need gauge: ring fills clockwise from the top -->
+  <symbol id="ring" viewBox="-22 -22 44 44"><circle r="18" fill="var(--card)" stroke="var(--track)" stroke-width="5"/><circle r="18" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90)" style="stroke:var(--c);stroke-dasharray:var(--v) 200"/></symbol>
+
+  <!-- cats: coat comes only from variables -->
+  <symbol id="cat-sit" viewBox="0 0 100 100"><g class="cat">
+    <path d="M68 90c14 2 24-6 20-22" fill="none" stroke-width="12"/><path d="M68 90c14 2 24-6 20-22" fill="none" style="stroke:var(--fur)" stroke-width="7.600"/>
+    <path d="M30 94C22 70 34 48 50 48s28 22 20 46z" style="fill:var(--fur)"/>
+    <ellipse cx="50" cy="78" rx="11" ry="14" stroke="none" style="fill:var(--belly)"/>
+    <ellipse cx="42" cy="93" rx="7" ry="4.500" style="fill:var(--sock)"/><ellipse cx="58" cy="93" rx="7" ry="4.500" style="fill:var(--sock)"/>
+    <path d="M29 28 30 6 47 19zM71 28 70 6 53 19z" style="fill:var(--fur)"/>
+    <path d="M33 21 33.500 12 40 17zM67 21 66.500 12 60 17z" fill="#E9A9A0" stroke="none"/>
+    <ellipse cx="50" cy="36" rx="23" ry="19" style="fill:var(--fur)"/>
+    <path d="M50 19v6M44 20l1 5M56 20l-1 5" fill="none" style="stroke:var(--stripe)" stroke-width="2.400"/>
+    <ellipse cx="50" cy="44.500" rx="9" ry="6.500" stroke="none" style="fill:var(--muzzle)"/>
+    <circle cx="40.500" cy="35" r="4.800" stroke-width="1.300" style="fill:var(--eye)"/><circle cx="59.500" cy="35" r="4.800" stroke-width="1.300" style="fill:var(--eye)"/>
+    <ellipse cx="40.500" cy="35" rx="1.900" ry="3.800" fill="#2A2438" stroke="none"/><ellipse cx="59.500" cy="35" rx="1.900" ry="3.800" fill="#2A2438" stroke="none"/>
+    <path d="M47.500 41h5L50 44z" fill="#E08A86" stroke-width="1"/>
+    <path d="M50 44.500q-3 4-6 1M50 44.500q3 4 6 1" fill="none" stroke-width="1.500" style="stroke:var(--mf)"/>
+    <path d="M36 43l-9-1.500M36 46l-8 2M64 43l9-1.500M64 46l8 2" fill="none" stroke-width="1" style="stroke:var(--feat)"/>
+  </g></symbol>
+  <symbol id="cat-sleep" viewBox="0 0 100 100"><g class="cat">
+    <ellipse cx="52" cy="78" rx="36" ry="18" style="fill:var(--fur)"/>
+    <path d="M54 62v7M64 61v8M74 63.500v7" fill="none" style="stroke:var(--stripe)" stroke-width="2.500"/>
+    <path d="M86 82c8 14-22 16-44 11" fill="none" stroke-width="12"/><path d="M86 82c8 14-22 16-44 11" fill="none" style="stroke:var(--fur)" stroke-width="7.600"/>
+    <path d="M17 68 15 53 29 61zM43 67 43 52 31 61z" style="fill:var(--fur)"/>
+    <ellipse cx="30" cy="75" rx="17" ry="14" style="fill:var(--fur)"/>
+    <ellipse cx="30" cy="82" rx="7" ry="4.500" stroke="none" style="fill:var(--muzzle)"/>
+    <path d="M20.500 75.500q3 3 6 0M33.500 75.500q3 3 6 0" fill="none" stroke-width="1.800" style="stroke:var(--feat)"/>
+    <path d="M28.500 79.500h3L30 81.500z" fill="#E08A86" stroke-width="1"/>
+  </g></symbol>
+
+  <!-- the room, 336 x 404, same fractions as RoomLayout -->
+  <g id="plant"><path class="k" fill="#C9713F" d="M179 128h20l-3 16h-14z"/><g class="k" fill="#3F6B4A" stroke-width="1.500"><circle cx="182" cy="122" r="6"/><circle cx="195" cy="121" r="6"/><circle cx="189" cy="117" r="7"/></g><g class="k" fill="#D9574A" stroke-width="1.500"><circle cx="184" cy="111" r="4"/><circle cx="194" cy="109" r="4.500"/><circle cx="189" cy="104" r="4"/></g></g>
+  <symbol id="room" viewBox="0 0 336 404">
+    <rect width="336" height="242" fill="#C9DDD0"/><rect width="336" height="242" fill="url(#stencil)"/>
+    <rect y="242" width="336" height="162" fill="#C99766"/>
+    <path d="M0 270h336M0 298h336M0 326h336M0 354h336M0 382h336M84 242v28M185 270v28M286 298v28M84 326v28M185 354v28M286 382v22" stroke="#A87745" stroke-width="2"/>
+    <rect x="-4" y="236" width="344" height="11" fill="#EFE8D8" stroke="#2A2438" stroke-width="1.500"/>
+    <!-- braided rug: neutral so any coat reads on it -->
+    <ellipse class="k" cx="168" cy="353.500" rx="134" ry="30.500" fill="#EDE4D0"/>
+    <ellipse cx="168" cy="353.500" rx="121" ry="25" fill="none" stroke="#B93A2E" stroke-width="4"/>
+    <ellipse cx="168" cy="353.500" rx="104" ry="19.500" fill="none" stroke="#3F6B4A" stroke-width="3"/>
+    <ellipse cx="168" cy="353.500" rx="84" ry="14" fill="none" stroke="#B93A2E" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round"/>
+    <!-- window with geraniums -->
+    <g transform="translate(0 38)">
+    <rect class="k" x="111" y="28" width="101" height="117" rx="6" fill="#FFFDF8"/>
+    <rect x="117" y="34" width="89" height="105" fill="url(#dsky)" stroke="#2A2438" stroke-width="1.500"/>
+    <circle cx="139" cy="63" r="10" fill="#F2C45A" stroke="#2A2438" stroke-width="1.500"/>
+    <g fill="#FFFDF8"><circle cx="168" cy="99" r="8"/><circle cx="176" cy="95" r="10.500"/><circle cx="185" cy="99" r="8"/></g>
+    <path d="M161.500 34v105M117 86.500h89" stroke="#FFFDF8" stroke-width="4.500"/>
+    <rect class="k" x="105" y="145" width="113" height="7" rx="2" fill="#FFFDF8"/>
+    <use href="#plant"/>
+    <rect class="k" x="98" y="22" width="21" height="126" rx="8" fill="#FFFDF8"/><rect class="k" x="204" y="22" width="21" height="126" rx="8" fill="#FFFDF8"/>
+    <path d="M101 134h15M101 139h15M207 134h15M207 139h15" stroke="#B93A2E" stroke-width="2"/>
+    <path d="M92 22h139" stroke="#7A5234" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <!-- photo frame on its nail -->
+    <g transform="translate(0 24)">
+    <path d="M255 41l20.500-12 20.500 12" fill="none" stroke="#2A2438" stroke-width="1.500"/><circle cx="275.500" cy="29" r="2.500" fill="#2A2438"/>
+    <rect class="k" x="242" y="40" width="67" height="97" rx="4" fill="#9A6A42"/><rect x="248" y="46" width="55" height="85" fill="#FFFDF8" stroke="#2A2438" stroke-width="1.500"/>
+    </g>
+    <!-- litter box -->
+    <rect class="k" x="255" y="339" width="74" height="49" rx="10" fill="#6F8FA8"/><rect x="260" y="333" width="64" height="14" rx="6" fill="#E8D9B5" stroke="#2A2438" stroke-width="1.500"/><ellipse cx="284" cy="334" rx="5" ry="3.500" fill="#7A5234"/><rect class="k" x="255" y="339" width="74" height="12" rx="6" fill="#8FAFC6"/>
+    <!-- lamp with pull cord -->
+    <circle cx="37" cy="137" r="132" fill="url(#glow)" style="opacity:var(--glow,1)"/>
+    <path d="M37 137v218" stroke="#2A2438" stroke-width="7"/><path d="M37 137v218" stroke="#7A5234" stroke-width="3.500"/>
+    <ellipse class="k" cx="37" cy="357" rx="18" ry="6.500" fill="#7A5234"/>
+    <path d="M49 137v22" stroke="#2A2438" stroke-width="1.500"/><circle class="k" cx="49" cy="162" r="3.800" fill="#D9574A" stroke-width="1.500"/>
+    <path class="k" d="M21.500 73h31L66 137H8z" style="fill:var(--shade,#F2C45A)"/>
+  </symbol>
+
+  <!-- chrome -->
+  <symbol id="nav" viewBox="0 0 360 72">
+    <rect width="360" height="72" fill="var(--card)"/><path d="M0 1h360" stroke="var(--line)" stroke-width="2"/>
+    <rect x="28" y="8" width="64" height="32" rx="16" fill="var(--sel)" stroke="var(--line)" stroke-width="2" style="opacity:var(--p1,0)"/>
+    <rect x="148" y="8" width="64" height="32" rx="16" fill="var(--sel)" stroke="var(--line)" stroke-width="2" style="opacity:var(--p2,0)"/>
+    <rect x="268" y="8" width="64" height="32" rx="16" fill="var(--sel)" stroke="var(--line)" stroke-width="2" style="opacity:var(--p3,0)"/>
+    <use href="#i-home" x="47" y="11" width="26" height="26" style="--ic:var(--i1);--if:var(--f1,var(--nf))"/><use href="#i-photo" x="167" y="11" width="26" height="26" style="--ic:var(--i2);--if:var(--f2,var(--nf))"/><use href="#i-gear" x="287" y="11" width="26" height="26" style="--ic:var(--i3);--if:var(--f3,var(--nf))"/>
+    <text class="m s17" x="60" y="61" style="font-weight:var(--w1,600)">Acasă</text><text class="m s17" x="180" y="61" style="font-weight:var(--w2,600)">Amintiri</text><text class="m s17" x="300" y="61" style="font-weight:var(--w3,600)">Setări</text>
+  </symbol>
+  <symbol id="tray" viewBox="-2 -2 340 92">
+    <rect x="0" y="4" width="78" height="80" rx="18" fill="var(--sel)" stroke="var(--line)" stroke-width="2.500"/><use href="#i-hand" x="21" y="13" width="36" height="36" style="--ic:#2A2438"/><text class="m s17 w7" x="39" y="72" style="fill:#2A2438">Mângâie</text>
+    <rect class="sh" x="86" y="4" width="78" height="80" rx="18"/><rect class="card" x="86" y="0" width="78" height="80" rx="18"/><use href="#i-bowl" x="107" y="9" width="36" height="36"/><text class="m s17 w6" x="125" y="68">Mâncare</text>
+    <rect class="sh" x="172" y="4" width="78" height="80" rx="18"/><rect class="card" x="172" y="0" width="78" height="80" rx="18"/><use href="#i-sponge" x="193" y="9" width="36" height="36"/><text class="m s17 w6" x="211" y="68">Curăță</text>
+    <rect class="sh" x="258" y="4" width="78" height="80" rx="18"/><rect class="card" x="258" y="0" width="78" height="80" rx="18"/><use href="#i-yarn" x="279" y="9" width="36" height="36"/><text class="m s17 w6" x="297" y="68">Joacă</text>
+  </symbol>
+  <symbol id="needs" viewBox="0 0 336 104">
+    <rect class="card" x="1" y="1" width="334" height="102" rx="18"/><path class="st" d="M14 52h308" style="opacity:.55"/>
+    <text class="d" x="16" y="36" font-size="22">Kali</text><text class="d" x="16" y="84" font-size="22">Mitura</text>
+    <use href="#i-bowl" x="135" y="17" width="22" height="22"/><use href="#i-sponge" x="187" y="17" width="22" height="22"/><use href="#i-yarn" x="239" y="17" width="22" height="22"/><use href="#i-moon" x="291" y="17" width="22" height="22"/>
+    <use href="#i-bowl" x="135" y="65" width="22" height="22"/><use href="#i-sponge" x="187" y="65" width="22" height="22"/><use href="#i-yarn" x="239" y="65" width="22" height="22"/><use href="#i-moon" x="291" y="65" width="22" height="22"/>
+  </symbol>
+
+  <!-- photo placeholders -->
+  <symbol id="ph1" viewBox="0 0 100 100"><rect width="100" height="100" fill="var(--a)"/><rect y="72" width="100" height="28" fill="var(--b)"/><g fill="#5C5468"><path d="M36 88c-6-15 1-30 14-30s20 15 14 30z"/><circle cx="50" cy="47" r="13"/><path d="M38 42V28l10 9zM62 42V28l-10 9z"/></g></symbol>
+  <symbol id="ph2" viewBox="0 0 100 100"><rect width="100" height="100" fill="var(--a)"/><rect y="66" width="100" height="34" fill="var(--b)"/><g fill="#5C5468"><ellipse cx="54" cy="72" rx="30" ry="14"/><circle cx="30" cy="64" r="12"/><path d="M19 60V46l10 8zM41 59V45l-10 9z"/></g></symbol>
+  <symbol id="print1" viewBox="-4 -10 164 198"><rect x="3" y="4" width="154" height="182" rx="3" fill="#2A2438" opacity=".2"/><rect class="k" width="154" height="182" rx="3" fill="#FFFDF8"/></symbol>
+  <symbol id="print2" viewBox="-4 -10 164 220"><rect x="3" y="4" width="154" height="204" rx="3" fill="#2A2438" opacity=".2"/><rect class="k" width="154" height="204" rx="3" fill="#FFFDF8"/></symbol>
+  <symbol id="print" viewBox="-4 -10 164 172"><rect x="3" y="4" width="154" height="154" rx="3" fill="#2A2438" opacity=".2"/><rect class="k" width="154" height="154" rx="3" fill="#FFFDF8"/></symbol>
+</defs>
+</svg>
+
+<header>
+  <h1>Kalico: camera cu mușcate</h1>
+  <p>Un singur desen, de la pisici până la butoane: forme plate, contur de cerneală, lumină de veioză pentru tot ce este ales. Mai jos sunt cele cinci ecrane, la 360 × 780.</p>
+  <ul class="sw">
+    <li style="background:#F6F2E9">Hârtie</li><li style="background:#C9DDD0">Perete</li><li style="background:#F2C45A">Veioză</li><li style="background:#B93A2E;color:#fff">Mușcată</li><li style="background:#3F6B4A;color:#fff">Frunză</li><li style="background:#C99766">Podea</li><li style="background:#2A2438;color:#fff">Cerneală</li><li style="background:#1B2140;color:#F3EBDD">Noapte</li>
+  </ul>
+</header>
+
+<main>
+
+<!-- ============ 1. HOME, DAY ============ -->
+<figure>
+<svg class="ph day" viewBox="0 0 360 780" role="img" aria-label="Acasă, ziua" style="--p1:1;--w1:700">
+  <rect width="360" height="780" fill="var(--bg)"/>
+  <text x="20" y="21" font-size="13" class="w6">9:41</text>
+  <svg x="12" y="36" width="336" height="104" style="overflow:visible"><use href="#needs"/>
+    <g><use href="#ring" x="124" y="6" width="44" height="44" style="--v:90.500;--c:var(--ok)"/><use href="#ring" x="176" y="6" width="44" height="44" style="--v:73.500;--c:var(--ok)"/><use href="#ring" x="228" y="6" width="44" height="44" style="--v:56.500;--c:var(--mid)"/><use href="#ring" x="280" y="6" width="44" height="44" style="--v:96;--c:var(--ok)"/>
+    <use href="#ring" x="124" y="54" width="44" height="44" style="--v:33.900;--c:var(--low)"/><use href="#ring" x="176" y="54" width="44" height="44" style="--v:84.800;--c:var(--ok)"/><use href="#ring" x="228" y="54" width="44" height="44" style="--v:79.200;--c:var(--ok)"/><use href="#ring" x="280" y="54" width="44" height="44" style="--v:67.900;--c:var(--ok)"/></g>
+    <use href="#needs" style="--card:transparent"/>
+  </svg>
+  <g transform="translate(12 148)">
+    <g clip-path="url(#rc)">
+      <use href="#room" width="336" height="404"/>
+      <use href="#ph2" x="249" y="71" width="53" height="83" preserveAspectRatio="xMidYMid slice" style="--a:#EAD9B5;--b:#B98A6B"/>
+      <use class="kali" href="#cat-sit" x="44" y="250" width="114" height="114"/>
+      <use class="mitura" href="#cat-sit" x="151" y="250" width="114" height="114" transform="translate(416 0) scale(-1 1)"/>
+      <!-- Mitura wants food -->
+      <circle class="k" cx="231" cy="246" r="3" fill="#FFFDF8" stroke-width="1.500"/><circle class="k" cx="238" cy="236" r="5" fill="#FFFDF8" stroke-width="1.500"/>
+      <circle class="k" cx="252" cy="208" r="24" fill="#FFFDF8"/><use href="#i-bowl" x="237" y="193" width="30" height="30"/>
+      <!-- hearts -->
+      <rect x="14" y="15" width="98" height="40" rx="20" fill="#2A2438"/><rect class="k" x="12" y="12" width="98" height="40" rx="20" fill="#FFFDF8"/>
+      <use href="#i-heart" x="22" y="20" width="24" height="24"/><text class="d" x="51" y="39" font-size="20" style="fill:#2A2438">1284</text>
+    </g>
+    <rect width="336" height="404" rx="24" fill="none" stroke="var(--line)" stroke-width="2"/>
+  </g>
+  <text class="m s17 soft" x="180" y="575">Mângâie o pisică cu degetul.</text><text class="m s17 soft" x="180" y="598">Atinge lampa pentru somn.</text>
+  <use href="#tray" x="10" y="610" width="340" height="92"/>
+  <use href="#nav" y="708" width="360" height="72"/>
+</svg>
+<figcaption><b>Acasă, ziua</b>Mitura cere mâncare: inelul ei roșu și bula de deasupra spun același lucru. Unealta aleasă stă „apăsată” și luminată.</figcaption>
+</figure>
+
+<!-- ============ 2. HOME, NIGHT ============ -->
+<figure>
+<svg class="ph night" viewBox="0 0 360 780" role="img" aria-label="Acasă, noaptea" style="--p1:1;--w1:700;--i1:#2A2438;--f1:#FFFDF8">
+  <rect width="360" height="780" fill="var(--bg)"/>
+  <text x="20" y="21" font-size="13" class="w6">22:30</text>
+  <svg x="12" y="36" width="336" height="104" style="overflow:visible"><use href="#needs"/>
+    <g><use href="#ring" x="124" y="6" width="44" height="44" style="--v:79.200;--c:var(--ok)"/><use href="#ring" x="176" y="6" width="44" height="44" style="--v:67.900;--c:var(--ok)"/><use href="#ring" x="228" y="6" width="44" height="44" style="--v:50.900;--c:var(--mid)"/><use href="#ring" x="280" y="6" width="44" height="44" style="--v:62.200;--c:var(--mid)"/>
+    <use href="#ring" x="124" y="54" width="44" height="44" style="--v:73.500;--c:var(--ok)"/><use href="#ring" x="176" y="54" width="44" height="44" style="--v:79.200;--c:var(--ok)"/><use href="#ring" x="228" y="54" width="44" height="44" style="--v:67.900;--c:var(--ok)"/><use href="#ring" x="280" y="54" width="44" height="44" style="--v:56.500;--c:var(--mid)"/></g>
+    <use href="#needs" style="--card:transparent"/>
+  </svg>
+  <g transform="translate(12 148)">
+    <g clip-path="url(#rc)">
+      <use href="#room" width="336" height="404" style="--glow:0;--shade:#B9AC93"/>
+      <use href="#ph2" x="249" y="71" width="53" height="83" preserveAspectRatio="xMidYMid slice" style="--a:#EAD9B5;--b:#B98A6B"/>
+      <!-- night veil, then the things that stay lit -->
+      <rect width="336" height="404" fill="#10183A" opacity=".6"/>
+      <path d="M126 250h84l44 154H112z" fill="#DDE6FF" opacity=".1"/>
+      <use class="kali" href="#cat-sleep" x="44" y="250" width="114" height="114"/>
+      <use class="mitura" href="#cat-sleep" x="151" y="250" width="114" height="114" transform="translate(416 0) scale(-1 1)"/>
+      <g transform="translate(0 38)"><rect x="117" y="34" width="89" height="105" fill="url(#nsky)"/>
+      <circle cx="181" cy="63" r="11" fill="#FFF3C4"/>
+      <g fill="#FFFDF8"><circle cx="135" cy="55" r="1.600"/><circle cx="148" cy="92" r="1.600"/><circle cx="163" cy="48" r="1.600"/><circle cx="130" cy="120" r="1.600"/><circle cx="197" cy="96" r="1.600"/></g>
+      <path d="M161.500 34v105M117 86.500h89" stroke="#8D93B5" stroke-width="4.500"/>
+      <use href="#plant" style="filter:brightness(.42)"/></g>
+      <g class="d" style="fill:#F3EBDD"><text x="118" y="296" font-size="17" style="fill:#F3EBDD">z</text><text x="130" y="280" font-size="22" style="fill:#F3EBDD">z</text><text x="146" y="260" font-size="28" style="fill:#F3EBDD">z</text>
+      <text x="212" y="296" font-size="17" style="fill:#F3EBDD">z</text><text x="198" y="280" font-size="22" style="fill:#F3EBDD">z</text><text x="180" y="262" font-size="28" style="fill:#F3EBDD">z</text></g>
+      <rect x="14" y="15" width="98" height="40" rx="20" fill="var(--line)"/><rect class="card" x="12" y="12" width="98" height="40" rx="20"/>
+      <use href="#i-heart" x="22" y="20" width="24" height="24"/><text class="d" x="51" y="39" font-size="20">1287</text>
+    </g>
+    <rect width="336" height="404" rx="24" fill="none" stroke="var(--line)" stroke-width="2"/>
+  </g>
+  <text class="m s17 soft" x="180" y="575">Sst… dorm. Atinge lampa</text><text class="m s17 soft" x="180" y="598">ca să le trezești.</text>
+  <use href="#tray" x="10" y="610" width="340" height="92"/>
+  <use href="#nav" y="708" width="360" height="72"/>
+</svg>
+<figcaption><b>Acasă, noaptea</b>Veioza stinsă, luna în fereastră, lumina ei pe podea. Pisicile au un contur de lună, ca să se vadă și în întuneric. Toată aplicația se face albastră odată cu odaia.</figcaption>
+</figure>
+
+<!-- ============ 3. MEMORIES ============ -->
+<figure>
+<svg class="ph day" viewBox="0 0 360 780" role="img" aria-label="Amintiri" style="--p2:1;--w2:700">
+  <rect width="360" height="780" fill="var(--bg)"/>
+  <text x="20" y="21" font-size="13" class="w6">9:41</text>
+  <text class="d" x="20" y="72" font-size="30">De-a lungul anilor</text>
+  <rect x="20" y="92" width="138" height="56" rx="28" fill="var(--sel)" stroke="var(--line)" stroke-width="2.500"/><use href="#i-check" x="34" y="109" width="22" height="22"/><text class="s17 w7" x="62" y="126">Amândouă</text>
+  <rect class="sh" x="166" y="95" width="72" height="56" rx="28"/><rect class="card" x="166" y="92" width="72" height="56" rx="28"/><text class="m s17 w6" x="202" y="126">Kali</text>
+  <rect class="sh" x="246" y="95" width="90" height="56" rx="28"/><rect class="card" x="246" y="92" width="90" height="56" rx="28"/><text class="m s17 w6" x="291" y="126">Mitura</text>
+  <!-- year strip: 56 dp touch rows, 44 dp pills; the selected year follows the scroll -->
+  <rect x="20" y="164" width="72" height="44" rx="22" fill="var(--sel)" stroke="var(--line)" stroke-width="2.500"/><text class="m s19 w7" x="56" y="193">2016</text>
+  <rect class="card" x="100" y="164" width="72" height="44" rx="22"/><text class="m s19 w6" x="136" y="193">2018</text>
+  <rect class="card" x="180" y="164" width="72" height="44" rx="22"/><text class="m s19 w6" x="216" y="193">2019</text>
+  <rect class="card" x="260" y="164" width="72" height="44" rx="22"/><text class="m s19 w6" x="296" y="193">2021</text>
+  <rect class="card" x="340" y="164" width="72" height="44" rx="22"/><text class="m s19 w6" x="376" y="193">2023</text>
+  <g clip-path="url(#list)">
+    <text class="d" x="20" y="246" font-size="26">2016</text><path class="st" d="M102 237h238"/>
+    <g transform="rotate(-1.5 97 350)"><use href="#print1" x="16" y="250" width="164" height="198"/><use href="#ph1" x="27" y="267" width="140" height="140" style="--a:#C9DDD0;--b:#C99766"/><rect x="75" y="253" width="44" height="14" fill="#F2C45A" opacity=".9" transform="rotate(4.5 97 260)"/><text class="m s17" x="97" y="428" style="fill:#2A2438">Somn la soare</text></g>
+    <g transform="rotate(1.2 263 350)"><use href="#print2" x="182" y="250" width="164" height="220"/><use href="#ph2" x="193" y="267" width="140" height="140" style="--a:#A9D4EA;--b:#8FB58F"/><rect x="241" y="253" width="44" height="14" fill="#D9574A" opacity=".9" transform="rotate(-3.6 263 260)"/><text class="m s17" x="263" y="428" style="fill:#2A2438">Prima zi în</text><text class="m s17" x="263" y="450" style="fill:#2A2438">grădină</text></g>
+    <text class="d" x="20" y="502" font-size="26">2018</text><path class="st" d="M102 493h238"/>
+    <g transform="rotate(1.0 97 606)"><use href="#print1" x="16" y="506" width="164" height="198"/><use href="#ph2" x="27" y="523" width="140" height="140" style="--a:#EAD9B5;--b:#B98A6B"/><rect x="75" y="509" width="44" height="14" fill="#8FB58F" opacity=".9" transform="rotate(-3.0 97 516)"/><text class="m s17" x="97" y="684" style="fill:#2A2438">Pe covorul mare</text></g>
+    <g transform="rotate(-1.8 263 606)"><use href="#print1" x="182" y="506" width="164" height="198"/><use href="#ph1" x="193" y="523" width="140" height="140" style="--a:#E9C9C0;--b:#A87745"/><rect x="241" y="509" width="44" height="14" fill="#F2C45A" opacity=".9" transform="rotate(5.4 263 516)"/><text class="m s17" x="263" y="684" style="fill:#2A2438">La fereastră</text></g>
+  </g>
+  <use href="#nav" y="708" width="360" height="72"/>
+</svg>
+<figcaption><b>Amintiri</b>Pozele sunt lipite ca într-un album, câte două pe rând, de la cele mai vechi la cele mai noi. Atingi un an ca să sari la el. Siluetele și textele de sub ele sunt doar exemple.</figcaption>
+</figure>
+
+<!-- ============ 4. MEMORIES, EMPTY ============ -->
+<figure>
+<svg class="ph day" viewBox="0 0 360 780" role="img" aria-label="Amintiri, fără poze" style="--p2:1;--w2:700">
+  <rect width="360" height="780" fill="var(--bg)"/>
+  <text x="20" y="21" font-size="13" class="w6">9:41</text>
+  <text class="d" x="20" y="72" font-size="30">De-a lungul anilor</text>
+  <g transform="rotate(-4 180 245)">
+    <use href="#print" x="99" y="158" width="164" height="172"/>
+    <rect class="st" x="117" y="182" width="126" height="126" rx="4" style="opacity:.6"/>
+    <use href="#i-paw" x="152" y="217" width="56" height="56" style="--ic:#C9BFAA"/>
+    <rect x="158" y="161" width="44" height="14" fill="#F2C45A" opacity=".9" transform="rotate(3 180 168)"/>
+  </g>
+  <ellipse class="k" cx="180" cy="436" rx="104" ry="17" fill="#EDE4D0"/><ellipse cx="180" cy="436" rx="90" ry="11.500" fill="none" stroke="#B93A2E" stroke-width="3"/>
+  <use class="mitura" href="#cat-sleep" x="110" y="310" width="136" height="136"/>
+  <g class="d" ><text x="232" y="372" font-size="18">z</text><text x="246" y="354" font-size="24">z</text></g>
+  <text class="d m" x="180" y="506" font-size="26">Pozele sunt pe drum!</text>
+  <text class="m s19 soft" x="180" y="546">În curând vei găsi aici</text><text class="m s19 soft" x="180" y="572">amintirile cu Kali și Mitura,</text><text class="m s19 soft" x="180" y="598">an de an.</text>
+  <use href="#nav" y="708" width="360" height="72"/>
+</svg>
+<figcaption><b>Amintiri, înainte de poze</b>Primul lucru pe care îl vede familia: o poză goală care așteaptă și o pisică dormind lângă ea. Filtrele apar doar când există poze.</figcaption>
+</figure>
+
+<!-- ============ 5. SETTINGS ============ -->
+<figure>
+<svg class="ph day" viewBox="0 0 360 780" role="img" aria-label="Setări" style="--p3:1;--w3:700">
+  <rect width="360" height="780" fill="var(--bg)"/>
+  <text x="20" y="21" font-size="13" class="w6">9:41</text>
+  <text class="d" x="20" y="72" font-size="30">Setări</text>
+  <text class="w6" x="20" y="118" font-size="20">Limba</text>
+  <rect x="20" y="136" width="320" height="64" rx="18" fill="var(--sel)" stroke="var(--line)" stroke-width="2.500"/><circle class="k" cx="52" cy="168" r="13" fill="#FFFDF8"/><circle cx="52" cy="168" r="6.500" fill="#2A2438"/><text class="s19 w7" x="80" y="175">Ca a telefonului</text>
+  <rect class="sh" x="20" y="212" width="320" height="64" rx="18"/><rect class="card" x="20" y="208" width="320" height="64" rx="18"/><circle class="k" cx="52" cy="240" r="13" fill="#FFFDF8"/><text class="s19" x="80" y="247">Română</text>
+  <rect class="sh" x="20" y="284" width="320" height="64" rx="18"/><rect class="card" x="20" y="280" width="320" height="64" rx="18"/><circle class="k" cx="52" cy="312" r="13" fill="#FFFDF8"/><text class="s19" x="80" y="319">English</text>
+  <ellipse class="k" cx="180" cy="540" rx="124" ry="20" fill="#EDE4D0"/><ellipse cx="180" cy="540" rx="110" ry="14.500" fill="none" stroke="#B93A2E" stroke-width="3"/><ellipse cx="180" cy="540" rx="94" ry="9.500" fill="none" stroke="#3F6B4A" stroke-width="2.500"/>
+  <use class="kali" href="#cat-sit" x="62" y="420" width="128" height="128"/>
+  <use class="mitura" href="#cat-sit" x="170" y="420" width="128" height="128" transform="translate(468 0) scale(-1 1)"/>
+  <use href="#i-heart" x="166" y="398" width="28" height="28"/>
+  <rect class="st" x="40" y="588" width="280" height="84" rx="18"/>
+  <text class="m s19" x="180" y="624">Făcută cu drag</text><text class="m s19" x="180" y="652">pentru Kali și Mitura</text>
+  <use href="#nav" y="708" width="360" height="72"/>
+</svg>
+<figcaption><b>Setări</b>Trei rânduri mari pentru limbă. Jos, dedicația, cu inima desenată în locul celei din tastatură.</figcaption>
+</figure>
+
+</main>
+
+<footer>
+  <h2>Ce e de privit</h2>
+  <p>Culorile blănii sunt provizorii: desenul pisicilor ia orice culoare fără alte schimbări. Specificația pentru construit este în <code>design/DESIGN.md</code>.</p>
+</footer>
+</body>
+</html>

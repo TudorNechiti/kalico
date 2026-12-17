@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tab_home">Acasă</string>
+    <string name="tab_memories">Amintiri</string>
+    <string name="tab_settings">Setări</string>
+
+    <string name="tool_pet">Mângâie</string>
+    <string name="tool_food">Mâncare</string>
+    <string name="tool_clean">Curăță</string>
+    <string name="tool_play">Joacă</string>
+    <string name="hint_pet">Mângâie o pisică cu degetul. Atinge lampa pentru somn.</string>
+    <string name="hint_food">Trage bolul la o pisică flămândă</string>
+    <string name="hint_clean">Freacă ușor o pisică să strălucească</string>
+    <string name="hint_play">Mișcă ghemul și uită-te cum aleargă după el</string>
+    <string name="hint_night">Sst… dorm. Atinge lampa ca să le trezești.</string>
+
+    <string name="need_food">Mâncare</string>
+    <string name="need_clean">Curățenie</string>
+    <string name="need_play">Joacă</string>
+    <string name="need_energy">Energie</string>
+    <string name="hearts_description">%1$d inimioare</string>
+
+    <string name="memories_title">De-a lungul anilor</string>
+    <string name="filter_both">Amândouă</string>
+    <string name="memories_empty_title">Pozele sunt pe drum!</string>
+    <string name="memories_empty_body">În curând vei găsi aici amintirile cu Kali și Mitura, an de an.</string>
+    <string name="close">Închide</string>
+
+    <string name="settings_title">Setări</string>
+    <string name="settings_language">Limba</string>
+    <string name="lang_system">Ca a telefonului</string>
+    <string name="settings_about">Făcută cu drag pentru Kali și Mitura</string>
+</resources>
